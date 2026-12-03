@@ -22,6 +22,13 @@ every layer, and a later layer beats an earlier one), specificity, then source o
   and range media queries each have a browser floor. Check it against the project's
   `.browserslistrc` for the release line, not against the latest browsers.
 
+## Floating elements
+
+A Floating UI element (`position: absolute` or `fixed` and sized by its content) inside a narrow
+positioned box shrinks to fit: once `white-space: nowrap` goes, it falls to its `min-width`, and its
+content wraps one word per line. Probe a menu with long items in a narrow container, with and without
+`nowrap`.
+
 ## States
 
 Check every component the change modifies, in every state it can reach, not only the one in the

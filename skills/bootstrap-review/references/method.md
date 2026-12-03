@@ -76,3 +76,7 @@ elsewhere, or out of the project's scope.
 A change in behaviour comes with a test that fails before it and passes after. Check the PR's tests
 for the cases that matter, not only the happy path: a test suite that only types valid input can't
 catch a parser that misreads half the inputs.
+
+A test that can't fail is a weak test. `expect(() => el.click()).not.toThrow()` never fails, because
+an error in a listener doesn't reach the caller: it fires `error` on `window`. Ask for a spy on the
+handler or an `error` listener, and run the test on the base to see it fail.

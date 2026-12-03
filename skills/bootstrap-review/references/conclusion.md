@@ -57,8 +57,26 @@ the PR's description is the issue.
 | The same direction, with gaps the author can close in this PR (a missed place, a test, docs, the project's idiom, a rebase) | Request changes, each gap with its fix |
 | The right issue, but the fix is wrong or too far to close with review comments, or the author stopped answering, and the work is worth keeping (the cause, the report, the tests) | Supersede it: the right fix on a branch of your own, with the author in a `Co-authored-by:` trailer and "Supersedes #<n>" in its description. The review says so and thanks the author |
 | Far from the conclusion, with nothing to keep | Close, with the reason and the pointer to the right fix |
+| A maintainer's open PR already fixes the same issue and says it supersedes this one | Close this one as superseded, with the pointer. Review the maintainer's PR for what it misses, and say how long the author has had no answer |
+| The PR merged or closed during the review, or before it started | See below |
+
+## A PR that merged or closed
+
+Check the PR's state again before you write the report, and once more before you hand it over. When
+it merged or closed:
+
+- Keep the measurements, and redo them on the merged commit when it differs from the one you
+  reviewed. Say in the report what merged, the commit and when.
+- Drop the review text to post: there's nobody left to read it. Keep only a note a maintainer could
+  still use (a release-note sentence, a follow-up).
+- When an earlier review asked for changes, say which landed in the merge, which didn't, what is left
+  and which item carries it (a follow-up PR or issue).
+- A PR that merged before the review started gets the same: the conclusion is measured against what
+  is now on the branch.
 
 ## An earlier conclusion
 
 When an analysis, a fix or a review of the same issue already exists, do the work anyway, then compare.
-When yours differs, say which one is right and why.
+When yours differs, say which one is right and why. Also read the other findings on the same files and
+lines (sibling folders and earlier reviews) and say whether yours agrees: a helper approved on one
+case may have an overflow or browser case already measured elsewhere.

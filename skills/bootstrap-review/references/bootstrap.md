@@ -45,6 +45,9 @@ with this one, they win.
   `js/tests/visual/`.
 - On v6, components extend `BaseComponent`, and `dispose()` undoes everything the component did to
   the DOM (attributes, inserted elements, moved names, listeners).
+- The Vitest specs compile Sass without the step that adds the `bs-` prefix, so a JavaScript read of
+  an unprefixed custom property passes its test and fails in `dist`. When a change reads a custom
+  property, check it against a build made with `npm run css`.
 - On v6, a public API change also updates the type tests (`js/tests/types/api.ts`, `consumer.ts`).
 
 ## Docs
@@ -56,6 +59,10 @@ with this one, they win.
 - A fix on one page usually belongs on its siblings too: the other bundler guides (Vite, Parcel,
   Webpack), the cheatsheet, the RTL copies of an example, the same component on another version's
   page.
+- A rename (an attribute, a class, a variable) is searched in the docs and the code, and also in
+  what the docs depend on from outside: a package such as `@twbs/bui` that still writes the old name
+  (in a StackBlitz or a CodeSandbox snippet, say). Name the package and the release the merge waits
+  for, and say who tracks it.
 - v6 pages carry no leftover v5 wording. Prose follows the writing rules in `AGENTS.md`.
 
 ## CI and workflows

@@ -25,14 +25,17 @@
 
 Run the ones the change touches, from the base's `package.json`:
 
-- Sass: `npm run css-lint`, then `npm run css-compile` (or `npm run css`) on both sides, and
-  `diff -u` of `dist/css/bootstrap.css` between the base build and yours. Keep that diff for the
-  description. `npm run css-test` when the change touches what it covers.
+- Sass: `npm run css-lint`, then `npm run css-compile` on both sides, and `diff -u` of
+  `dist/css/bootstrap.css` between the base build and yours. Keep that diff for the description.
+  `css-compile` alone leaves the custom properties without the `--bs-` prefix. A page you load in a
+  browser, above all a docs page whose script reads a custom property (the range fill, say), needs
+  `npm run css`, which adds the prefix. `npm run css-test` when the change touches what it covers.
 - JavaScript: `npm run js-lint`, and `npm run js-test-unit` on v6 or `npm run js-test-karma` on v5.
 - Docs: `npm run docs-lint` when it exists, and the docs build only when the change can break it
   (MDX components, links, frontmatter).
 - Size: the `bundlewatch` budget in `.bundlewatch.config.json`. Raise it in the same commit when the
-  fix needs it, in steps of 0.25 kB.
+  fix needs it, in steps of 0.25 kB. Run it with the Node version in `.nvmrc` (`nvm use`): another
+  version gives other sizes, and a budget raised from them is wrong.
 
 Then revert `dist/` and `js/dist/`.
 
@@ -51,6 +54,35 @@ and method call the change reaches. That includes the ones that change nothing, 
 <kbd>Delete</kbd> after the last character or <kbd>Backspace</kbd> in an empty field: a plain input
 fires nothing there. Count the events in the probe and in a unit test, not only the value and the
 DOM.
+
+When the change replaces one DOM API with another, state what differs between them and test it:
+
+- **Targets from another frame.** `target instanceof Element` is false for an element of an iframe,
+  since each frame has its own `Element`. A handler that guards with it misses the match there.
+  Check `nodeType` or the element's own methods instead, and probe with an iframe.
+- **Selector semantics.** `element.closest(':scope > .x')` and `element.querySelectorAll(':scope >
+  .x')` don't resolve `:scope` the same way: `closest()` tests the element and its ancestors, with
+  `:scope` as the element itself, while `querySelectorAll()` looks down from it. Say which one the old
+  code relied on, and probe a selector that uses `:scope`.
+- **A test that can't fail.** `expect(() => el.dispatchEvent(event)).not.toThrow()` and the same around
+  `el.click()` never fail: an error in a listener doesn't reach the caller, it fires `error` on
+  `window`. Listen for that event, or spy on the handler, and check the test fails on the base.
+
+## Right to left and forced colors
+
+- **Scrollbar gutter.** With `scrollbar-gutter: stable` on the root, the reserved strip sits on the
+  inline-end side in left-to-right and on the inline-start side (the left edge) in right to left.
+  Measure the gap on the side where it really is in each direction, not the one the task or the issue
+  names, and probe a short page and a scrolling one.
+- **Forced colors.** Emulate `forcedColors: 'active'` and look at the result. System color keywords
+  (`Canvas`, `CanvasText`, `ButtonText`, `Highlight`, `GrayText`) survive forcing, even through
+  `var()`. `currentcolor` doesn't survive forcing, so measure what it resolves to. Text on a
+  colored background needs `forced-color-adjust: none` on that element, with system colors set
+  by hand (a backplate). `forced-color-adjust` is inherited, so a child such as a range thumb takes
+  it from its parent. Transparent borders turn visible, so check the box sizes. Set the forced-colors
+  properties on the element that consumes them, not through a token on a parent, or an author's
+  override of the token wins. Playwright's Firefox ignores `forcedColors` emulation: say so rather
+  than claiming a Firefox check.
 
 ## Evidence for a visual change
 

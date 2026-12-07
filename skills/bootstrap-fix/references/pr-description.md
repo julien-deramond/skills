@@ -43,6 +43,11 @@ Netlify builds a deploy preview for every PR. Open the pages the change touches 
 (`https://deploy-preview-<n>--twbs-bootstrap.netlify.app/docs/<version>/…`), check the change, and add
 the links to the description. Before the PR exists, don't mention the preview at all.
 
+A change to the commit once the PR exists (a co-author trailer, a fix asked in review) stays one
+commit: amend it, check the tree is the one you meant, and push with `--force-with-lease=<branch>:<old
+sha>` to our own branch only, never to a contributor's. Push the same commit to every other place the
+caller keeps the branch (in twbs/triage, `issue-<n>-<base>`), and update the hashes it records.
+
 ## The reply on the issue
 
 When the analysis confirms the bug, explains it, or says no fix should be made, the reply on the

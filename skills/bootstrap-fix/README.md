@@ -5,7 +5,8 @@ description, or says why no fix should be made. It reproduces the problem from s
 cause in the place that already handles the case, runs the checks the change touches, and takes
 the before and after evidence for a visual change.
 
-Install it with [bootstrap-review](../bootstrap-review/README.md): it reads that skill's
+Install it with [fix](../fix/README.md), the generic half (the bar every fix is held to and what a PR
+description holds), and with [bootstrap-review](../bootstrap-review/README.md): it reads that skill's
 `bootstrap.md` and `frontend.md` for Bootstrap's conventions and the front-end checks.
 
 ## Use

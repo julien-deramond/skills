@@ -66,6 +66,11 @@ and its thread, never its code run).
   being closed. No checks, history or follow-ups in it.
 - **Different and independent.** Mention their PR in the description and say how the two differ.
 
+A `Co-authored-by:` trailer uses the exact name and email of the author's own commit on their PR
+(`gh api repos/<owner>/<repo>/pulls/<n>/commits --jq '.[].commit.author'`): it's the identity they
+chose to sign their work with. Use their GitHub noreply address (`<id>+<login>@users.noreply.github.com`)
+only when they have no commit on the topic. Never look up an email they didn't publish themselves.
+
 ## What you hand over
 
 The branch, the PR description, the analysis, the reply on the issue when one is needed, and the

@@ -59,5 +59,8 @@ and its thread, never its code run).
   in the description, and credit them with a `Co-authored-by:` trailer (their GitHub noreply address).
 - **Ours covers theirs and more.** Keep ours. Credit them with `Co-authored-by:` when their work on
   the issue was real effort worth crediting (they found the cause, wrote the same fix first), and
-  say in the description that ours supersedes theirs.
+  say in the description that ours supersedes theirs. The comment for their PR is short, since our
+  description already says everything: thank them, say it's superseded by our PR (`#NNNNN` until it
+  exists) and in one clause what ours adds, that they're credited there as co-author, and that it's
+  being closed. No checks, history or follow-ups in it.
 - **Different and independent.** Mention their PR in the description and say how the two differ.

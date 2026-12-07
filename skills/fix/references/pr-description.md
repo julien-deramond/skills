@@ -2,7 +2,9 @@
 
 Read it before you write the description. It's for two readers: a maintainer who has never seen the
 issue, and an agent that picks the PR up later. Both read it once, then the diff. The project skill
-gives the form (title style, where the compiled diff goes). This file gives what goes in it.
+gives the form (title style, where the compiled diff goes). This file gives what goes in it. When the
+project's own rules ask for another form (a PR template, a bulleted body), the project skill says which
+wins. Without a project skill, follow the project's rules for the form and this file for the content.
 
 ## Voice
 

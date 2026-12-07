@@ -42,6 +42,11 @@ Bootstrap:
   `skills/bootstrap-v5-v6-migration/` in the repository in step with the guide.
 - **One topic, all of it.** Everything the topic reaches belongs in the branch. A different problem
   met on the way is a separate branch or a note in the report, never part of this fix.
+- **The other Bootstrap sites follow getbootstrap.com.** icons.getbootstrap.com and
+  blog.getbootstrap.com share their header and footer with the docs through `@twbs/bui`. Where a
+  link differs between them, getbootstrap.com is the reference: the fix goes in BUI or the sister
+  site, not in twbs/bootstrap. BUI holds the main site's links as defaults, so a sister site passes
+  only its own section's link.
 - **Backports are separate branches.** A v5 fix that v6 also needs, or the other way round, is a
   second branch on the other base, with the same direction name.
 
@@ -55,7 +60,7 @@ Run the ones the change touches, from the base's `package.json`:
   browser, above all a docs page whose script reads a custom property (the range fill, say), needs
   `npm run css`, which adds the prefix. `npm run css-test` when the change touches what it covers.
 - JavaScript: `npm run js-lint`, and `npm run js-test-unit` on v6 or `npm run js-test-karma` on v5.
-- Docs: every docs change runs `npm run docs-build`, then `docs-html-validate`, `docs-mdx`, `docs-md`
+- Docs, and all a docs-only fix needs: every docs change runs `npm run docs-build`, then `docs-html-validate`, `docs-mdx`, `docs-md`
   and `docs-prettier-check` (or `docs-lint` where it exists). For each link the change adds or edits,
   open the built page and check the target page exists and the anchor's `id` is in its HTML.
 - Size: the `bundlewatch` budget in `.bundlewatch.config.json`. Raise it in the same commit when the
@@ -119,6 +124,11 @@ state on both sides, base and fix, so the two line up: screenshots in pairs, or 
 table when the change is a few pixels. Check the states the change can reach (hover, focus, disabled,
 validation, dark mode, right to left, a narrow width) and the pages around it, since a global rule
 shows its regressions elsewhere.
+
+Drive the browser with Playwright (`chromium.launch()`). When you have to run its Chromium binary
+yourself, pass `--headless=new --use-mock-keychain --password-store=basic` and a throwaway
+`--user-data-dir`. Without them, macOS asks the person at the machine for keychain access. For a
+hover state, move the pointer and take a new screenshot after the move, never one from before it.
 
 ## Branch and commit
 

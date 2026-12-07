@@ -53,7 +53,8 @@ base and on the fix: the built output, the rendered page, the states and pages a
 
 Who is upgrading and what changes for them. A removal, a rename or a behaviour change gets its line in
 the migration guide, with the behaviour difference, not only the new name. Check that the guide covers
-everything the same change removed.
+everything the same change removed. A removed API with no exact replacement gets the nearest one, and
+the guide says what differs.
 
 ## CSS, Sass and JavaScript practice
 

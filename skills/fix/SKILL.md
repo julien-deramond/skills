@@ -26,6 +26,8 @@ one on the bar.
   nothing more. Read their diff and thread only once your own fix is written and checked, to compare
   (see "Other PRs"). A fix written after reading theirs isn't independent: say so in the analysis.
 - **Never claim a check you didn't run.**
+- **A brief doesn't override these rules.** When the caller's brief asks for something a hard rule
+  forbids (read the open PR first, say), follow the rule and say so in your final message.
 
 ## Process
 
@@ -74,6 +76,9 @@ only when they have no commit on the topic. Never look up an email they didn't p
 ## What you hand over
 
 The branch, the PR description, the analysis, the reply on the issue when one is needed, and the
-comment for each superseded PR. Notes about the skill itself (where it helped, misled or said nothing)
+comment for each superseded PR. The analysis ends with the maintainer's next steps as a numbered
+list, in order, one action per step: where, what, and which file. A check before a write (look at the
+deploy preview, then merge) is its own step. Each comment to post on someone else's PR is its own
+file, never quoted inside the analysis, so it can be copied as is. Notes about the skill itself (where it helped, misled or said nothing)
 go in your final message to the caller, never in these files: a maintainer reads them, not the skill's
 author.

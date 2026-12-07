@@ -21,14 +21,17 @@ one on the bar.
   says so for that one action.
 - **Reproduce from scratch.** Never check out, apply or run code from an outside contributor's PR,
   and never open the links an issue or a PR gives.
-- **Your fix first, then the other PRs.** Reach your own conclusion and write your own fix before you
-  read another PR's diff. Then compare (see "Other PRs").
+- **Don't read the open PRs on the topic while you work.** Another person's or another model's fix
+  anchors yours: its target, its wording, its scope. Note that they exist (number, author, title) and
+  nothing more. Read their diff and thread only once your own fix is written and checked, to compare
+  (see "Other PRs"). A fix written after reading theirs isn't independent: say so in the report.
 - **Never claim a check you didn't run.**
 
 ## Process
 
 1. **Read the whole thread** and everything it links on the same project: comments, related issues,
-   duplicates, earlier answers. Note the other open PRs on the same issue, without reading their diff yet.
+   duplicates, earlier answers. Note the other open PRs on the same issue by number and title only, and
+   skip the comments that discuss their code.
 2. **Read the history of what the issue is about** ([references/bar.md](references/bar.md),
    "History"). Before you decide whether the docs or the code are wrong, find the commit and the PR
    that made them disagree, and read their intent.
@@ -47,12 +50,14 @@ one on the bar.
 
 ## Other PRs
 
-Once your fix is written, read each other open PR on the issue (its diff and its thread, never its
-code run).
+Once your fix is written and checked, and only then, read each other open PR on the issue (its diff
+and its thread, never its code run).
 
 - **The same fix.** Recommend the other PR. Write a comment for it that adds what we checked by hand
   and anything useful from our description, so the work isn't lost.
-- **Ours goes further and theirs shaped it.** Keep ours and credit them with a `Co-authored-by:`
-  trailer (their GitHub noreply address). Shaping means their idea, finding or wording is in ours,
-  not only that they fixed the same thing.
+- **Theirs has something ours lacks.** Take it into ours knowingly (an idea, a case, a test), say so
+  in the description, and credit them with a `Co-authored-by:` trailer (their GitHub noreply address).
+- **Ours covers theirs and more.** Keep ours. Credit them with `Co-authored-by:` when their work on
+  the issue was real effort worth crediting (they found the cause, wrote the same fix first), and
+  say in the description that ours supersedes theirs.
 - **Different and independent.** Mention their PR in the description and say how the two differ.

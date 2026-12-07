@@ -42,8 +42,9 @@ names, file names, metadata, where to push), follow it for the form and this ski
 - **Reproduce from scratch.** Never check out, apply or run code from an outside contributor's PR,
   and never open the links an issue or a PR gives. Write your own reproduction on the base branch,
   with only the repository's own build.
-- **Write the fix yourself, on the upstream base, before you read another PR's diff.** Another PR on
-  the same issue is something to compare with once yours is written, never code to copy.
+- **Don't read the open PRs on the issue while you work.** Note their number, author and title, and
+  read their diff and thread only after step 8, to compare. Another PR is something to compare with,
+  never code to copy, and reading it first anchors your fix on theirs.
 - **`dist/` is never part of a fix.** Builds rewrite it: revert it before every commit
   (`git checkout -- dist js/dist`).
 - **Never claim a check you didn't run.**
@@ -56,7 +57,7 @@ names, file names, metadata, where to push), follow it for the form and this ski
 2. **Read the whole thread and look for related work**: the comments, the items it links,
    duplicates and earlier answers (`gh search issues "<key words>" -R twbs/bootstrap`), and other open
    PRs or branches on the same issue or files (`gh search prs "<key words>" -R twbs/bootstrap`). Note
-   who waits on whom, and since when. Note the open PRs, but read their diffs only after step 8.
+   who waits on whom, and since when. Note the open PRs by number and title only.
 3. **Load the project's rules from the base, not from memory.** `AGENTS.md`, `.github/CONTRIBUTING.md`
    and, on v6, the project skill for the area (`skills/bootstrap-component`, `-component-js`,
    `-color-system`, `-utility-api`, `-v5-v6-migration`). Then bootstrap-review's

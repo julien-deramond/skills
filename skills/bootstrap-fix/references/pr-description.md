@@ -7,7 +7,7 @@ what it never holds). This file adds Bootstrap's form.
 **Paragraphs, then a Testing section.** Bootstrap's `AGENTS.md` asks for bulleted PR descriptions, and
 the repository has a PR template with headings and checkboxes. This skill follows neither, by the
 maintainers' choice: the body is plain paragraphs, the way their own merged fixes read, and the only
-heading is `## Testing` (with its `###` groups). Where the caller's or the project's rules disagree on
+heading is `## Testing` (with its `###` groups), whose checks are bullets or a table, not paragraphs. Where the caller's or the project's rules disagree on
 anything else, those rules win.
 
 **Keys are `<kbd>` elements.** In the description, its Testing section and the reply on the issue (sentences,

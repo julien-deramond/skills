@@ -48,7 +48,14 @@ one click.
 ## Testing
 
 A `## Testing` section, with `###` headings when the checks fall into groups. It holds only what you
-checked by hand on top of CI, with the measured values. Leave out:
+checked by hand on top of CI, with the measured values.
+
+Write it so a person can scan it: one check per bullet (what you did, then what you saw), or a table
+when several things got the same check (each link and where it goes, each size and its measure).
+Never one paragraph that strings checks, URLs and values together. Shorten a long value to the part
+that matters when the rest is obvious.
+
+Leave out:
 
 - What CI runs (lint, unit tests, the build).
 - What any author obviously does: that a link you added opens the right place, that the page builds.

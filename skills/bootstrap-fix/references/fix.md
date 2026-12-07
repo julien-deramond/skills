@@ -13,6 +13,10 @@ Bootstrap:
   `site/src/content/docs/`. Use `git log --follow` on a docs page, or the history stops there.
 - **The branches were renamed on 2026-10-08.** Commits and threads before that use `main` for v5 and
   `v6-dev` for v6.
+- **Classes generated from a map.** A helper or utility loops over a Sass map (`$theme-colors`), so
+  `git log -S'.link-light'` finds nothing. Read the map at the removing commit's parent
+  (`git show <sha>^:scss/_theme.scss`) to know which classes it really removed then, and which had
+  already gone with an earlier change.
 - **Compare v5's behaviour with v6's.** Read the v5 source of a removed class on `v5-dev` (or in the
   removing commit's diff): which states it styled (`:hover` and `:focus`, say), not only its name.
 

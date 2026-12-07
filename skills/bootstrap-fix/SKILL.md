@@ -27,10 +27,11 @@ reach the same one with the same work: bootstrap-review's
 [references/conclusion.md](../bootstrap-review/references/conclusion.md) holds that work, the
 conclusions and the decision a PR gets. Read it before you start. An analysis runs the whole process
 below, the right fix written and checked in a scratch copy, and hands over the conclusion, the right
-fix as a diff in the report, the checks and the reply, without a branch or a PR description.
+fix as a diff in the analysis, the checks and the reply, without a branch or a PR description.
 
 You produce, per direction, a **branch** with one commit (two at most) and its **PR description**,
-plus the **reply** to post on the issue and a short **report** for the maintainer. A PR that
+plus the **reply** to post on the issue and the **analysis** for the maintainer, in the caller's
+format (in twbs/triage, the item's `analysis.md`), never a separate report next to it. A PR that
 supersedes another one is a fix like any other, and gets the whole process: credit its author with a
 `Co-authored-by:` trailer in the commit and say "Supersedes #<n>" in the opening. When the caller gives its own output contract (branch
 names, file names, metadata, where to push), follow it for the form and this skill for the content.
@@ -71,7 +72,7 @@ names, file names, metadata, where to push), follow it for the form and this ski
 5. **Reach the conclusion** ([conclusion.md](../bootstrap-review/references/conclusion.md)). Refused
    or waiting on a maintainer (a feature needs a maintainer's yes in the issue first): say which, with
    the reason, and stop. An open PR on the same issue gets the decision the table there gives it once
-   your fix is written and checked (after step 8), and the report says which.
+   your fix is written and checked (after step 8), and the analysis says which.
 6. **Choose the directions.** One clear fix is one branch. When there are several reasonable fixes
    (a maintainer's "we could do A or B", another open PR, a docs-only option), make one branch per
    direction, three at most, each from the upstream base. Don't invent directions.
@@ -83,5 +84,5 @@ names, file names, metadata, where to push), follow it for the form and this ski
    cases, and for JavaScript its events and methods ([references/fix.md](references/fix.md), "The impact").
 9. **Commit** one commit, two at most, with a message in the repository's style that says why.
 10. **Write the PR description** ([references/pr-description.md](references/pr-description.md)), with
-   its Testing section, the reply on the issue, and the report: the cause, each direction with its trade-off, the recommended one, and what you
+   its Testing section, the reply on the issue, and the analysis: the cause, each direction with its trade-off, the recommended one, and what you
    couldn't check.

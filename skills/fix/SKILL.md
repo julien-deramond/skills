@@ -24,7 +24,7 @@ one on the bar.
 - **Don't read the open PRs on the topic while you work.** Another person's or another model's fix
   anchors yours: its target, its wording, its scope. Note that they exist (number, author, title) and
   nothing more. Read their diff and thread only once your own fix is written and checked, to compare
-  (see "Other PRs"). A fix written after reading theirs isn't independent: say so in the report.
+  (see "Other PRs"). A fix written after reading theirs isn't independent: say so in the analysis.
 - **Never claim a check you didn't run.**
 
 ## Process
@@ -45,7 +45,8 @@ one on the bar.
    for this change or said not to apply, with the reason.
 7. **Compare with the other PRs** ("Other PRs" below).
 8. **Write the PR description** ([references/pr-description.md](references/pr-description.md)) and
-   a report for the maintainer: the conclusion, the directions with their trade-offs, the comparison
+   the analysis for the maintainer, in the file and format the caller or the project uses (one file,
+   never a second report next to it): the conclusion, the directions with their trade-offs, the comparison
    with other PRs, and what you couldn't check.
 
 ## Other PRs
@@ -64,3 +65,10 @@ and its thread, never its code run).
   exists) and in one clause what ours adds, that they're credited there as co-author, and that it's
   being closed. No checks, history or follow-ups in it.
 - **Different and independent.** Mention their PR in the description and say how the two differ.
+
+## What you hand over
+
+The branch, the PR description, the analysis, the reply on the issue when one is needed, and the
+comment for each superseded PR. Notes about the skill itself (where it helped, misled or said nothing)
+go in your final message to the caller, never in these files: a maintainer reads them, not the skill's
+author.

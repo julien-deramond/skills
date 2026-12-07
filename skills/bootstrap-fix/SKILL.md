@@ -1,9 +1,9 @@
 ---
 name: bootstrap-fix
-description: Turn a twbs/bootstrap issue into a fix a maintainer can open as a pull request in minutes - reproduce it, find the cause, write the smallest fix in the project's conventions with its test, and write the PR description - or say why no fix should be made. Use it whenever asked to fix or analyze a Bootstrap issue ("fix #<n>", "prepare a branch for this bug", "is #<n> a real bug, and what should we do?"), to prepare the alternative approach a review asked for, to compare competing directions as working branches, or to write or rewrite the description of a Bootstrap PR. Covers v6 (`main`), v5 (`v5-dev`) and the frozen docs (`gh-pages`). Install it with bootstrap-review, whose references it reads.
+description: Turn a twbs/bootstrap issue into a fix a maintainer can open as a pull request in minutes - reproduce it, find the cause, write the smallest fix in the project's conventions with its test, and write the PR description - or say why no fix should be made. Use it whenever asked to fix or analyze a Bootstrap issue ("fix #<n>", "prepare a branch for this bug", "is #<n> a real bug, and what should we do?"), to prepare the alternative approach a review asked for, to compare competing directions as working branches, or to write or rewrite the description of a Bootstrap PR. Covers v6 (`main`), v5 (`v5-dev`) and the frozen docs (`gh-pages`). Load it with fix (the generic bar and description rules), and install it with bootstrap-review, whose references it reads.
 metadata:
   author: Julien Déramond
-  version: "2026.12.3"
+  version: "2026.12.7"
   status: draft
   category: fix
 ---
@@ -15,6 +15,12 @@ without redoing any of the work. That means the cause is found, the fix covers t
 reaches, each change is the smallest one in the place that already handles the case, its impact
 is checked on everything it touches, the checks pass, and the description says what
 a reviewer needs and nothing else.
+
+This skill is the Bootstrap half of a fix. Load the **fix** skill with it: fix holds the bar every
+fix is held to (history, every use case, accessibility, performance, consistency, non-regression,
+migration, CSS/Sass/JavaScript practice, XSS, the right DOM) and what a PR description holds. This
+skill holds Bootstrap's conventions, commands, pitfalls and the description's form. Where they differ,
+this skill wins on the form and fix on the bar.
 
 An issue has one right conclusion. Analyzing it, fixing it and reviewing a PR for it (bootstrap-review)
 reach the same one with the same work: bootstrap-review's
@@ -36,8 +42,8 @@ names, file names, metadata, where to push), follow it for the form and this ski
 - **Reproduce from scratch.** Never check out, apply or run code from an outside contributor's PR,
   and never open the links an issue or a PR gives. Write your own reproduction on the base branch,
   with only the repository's own build.
-- **Write the fix yourself, on the upstream base.** Another PR on the same issue is something to
-  compare with, never code to copy.
+- **Write the fix yourself, on the upstream base, before you read another PR's diff.** Another PR on
+  the same issue is something to compare with once yours is written, never code to copy.
 - **`dist/` is never part of a fix.** Builds rewrite it: revert it before every commit
   (`git checkout -- dist js/dist`).
 - **Never claim a check you didn't run.**
@@ -50,18 +56,21 @@ names, file names, metadata, where to push), follow it for the form and this ski
 2. **Read the whole thread and look for related work**: the comments, the items it links,
    duplicates and earlier answers (`gh search issues "<key words>" -R twbs/bootstrap`), and other open
    PRs or branches on the same issue or files (`gh search prs "<key words>" -R twbs/bootstrap`). Note
-   who waits on whom, and since when.
+   who waits on whom, and since when. Note the open PRs, but read their diffs only after step 8.
 3. **Load the project's rules from the base, not from memory.** `AGENTS.md`, `.github/CONTRIBUTING.md`
    and, on v6, the project skill for the area (`skills/bootstrap-component`, `-component-js`,
    `-color-system`, `-utility-api`, `-v5-v6-migration`). Then bootstrap-review's
    `references/bootstrap.md` and `references/frontend.md` for what those don't say.
-4. **Reproduce, then find the cause.** Write the smallest page or test that shows the problem on the
+4. **Read the history, reproduce, then find the cause.** Read the history of what the issue is about
+   first (fix's bar, "History", and [references/fix.md](references/fix.md), "History", for Bootstrap's
+   pitfalls): the commit and the PR that made the docs and the code disagree, and what else they
+   removed. It tells you whether the docs or the code are wrong. Then write the smallest page or test that shows the problem on the
    base. Find the line that causes it. The issue's title often names the symptom: fix the cause.
    Then find every place the same cause lives: the fix is global, never one component at a time.
 5. **Reach the conclusion** ([conclusion.md](../bootstrap-review/references/conclusion.md)). Refused
    or waiting on a maintainer (a feature needs a maintainer's yes in the issue first): say which, with
-   the reason, and stop. An open PR on the same issue gets the decision the table there gives it, and
-   the report says which.
+   the reason, and stop. An open PR on the same issue gets the decision the table there gives it once
+   your fix is written and checked (after step 8), and the report says which.
 6. **Choose the directions.** One clear fix is one branch. When there are several reasonable fixes
    (a maintainer's "we could do A or B", another open PR, a docs-only option), make one branch per
    direction, three at most, each from the upstream base. Don't invent directions.

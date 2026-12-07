@@ -1,5 +1,21 @@
 # Writing and checking the fix
 
+## History
+
+Read it before you decide where the bug is (the fix skill's bar, "History", has the method). In
+Bootstrap:
+
+- **v6 removed and renamed a lot on purpose.** A docs sentence about a class that no longer exists is
+  usually a leftover of the PR that removed it. Find that PR with `git log -S'<class>' -- scss site`
+  and read its commit list: mdo's cleanup PRs often name the removal in one line ("Remove colored links
+  for theme utilities", #41968) and half-update the docs in another ("Fix broken link").
+- **The docs moved from Hugo to Astro** (#41251): `site/content/docs/` became
+  `site/src/content/docs/`. Use `git log --follow` on a docs page, or the history stops there.
+- **The branches were renamed on 2026-10-08.** Commits and threads before that use `main` for v5 and
+  `v6-dev` for v6.
+- **Compare v5's behaviour with v6's.** Read the v5 source of a removed class on `v5-dev` (or in the
+  removing commit's diff): which states it styled (`:hover` and `:focus`, say), not only its name.
+
 ## The change
 
 - **Smallest, in the right place.** Change the rule, mixin, map or function that already handles
@@ -16,6 +32,10 @@
   `js/tests/visual/`. Sass has no rendering tests: the evidence is the compiled CSS diff.
 - **Docs when behaviour or API changes.** An option, a default, a class or markup that changes
   updates its docs page. On v6, a breaking change gets its line in the migration guide.
+- **A v5 API that v6 removed reaches the migration guide.** When the cause is a class, variable or
+  option v6 removed, check `site/src/content/docs/guides/migration.mdx` maps it to its replacement,
+  with the behaviour difference, and covers everything else the same commit removed. Keep
+  `skills/bootstrap-v5-v6-migration/` in the repository in step with the guide.
 - **One topic, all of it.** Everything the topic reaches belongs in the branch. A different problem
   met on the way is a separate branch or a note in the report, never part of this fix.
 - **Backports are separate branches.** A v5 fix that v6 also needs, or the other way round, is a
@@ -31,11 +51,15 @@ Run the ones the change touches, from the base's `package.json`:
   browser, above all a docs page whose script reads a custom property (the range fill, say), needs
   `npm run css`, which adds the prefix. `npm run css-test` when the change touches what it covers.
 - JavaScript: `npm run js-lint`, and `npm run js-test-unit` on v6 or `npm run js-test-karma` on v5.
-- Docs: `npm run docs-lint` when it exists, and the docs build only when the change can break it
-  (MDX components, links, frontmatter).
+- Docs: every docs change runs `npm run docs-build`, then `docs-html-validate`, `docs-mdx`, `docs-md`
+  and `docs-prettier-check` (or `docs-lint` where it exists). For each link the change adds or edits,
+  open the built page and check the target page exists and the anchor's `id` is in its HTML.
 - Size: the `bundlewatch` budget in `.bundlewatch.config.json`. Raise it in the same commit when the
-  fix needs it, in steps of 0.25 kB. Run it with the Node version in `.nvmrc` (`nvm use`): another
-  version gives other sizes, and a budget raised from them is wrong.
+  fix needs it, in steps of 0.25 kB.
+
+Build and run everything with the Node version in `.nvmrc` (`nvm use` or `fnm use`). Another version
+gives other sizes, and a budget raised from them is wrong. When that version isn't installed, say so in
+the report.
 
 Then revert `dist/` and `js/dist/`.
 

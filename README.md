@@ -13,6 +13,7 @@ was read, so a change upstream can be weighed against what this repository took.
 
 | Skill | What it does | Status |
 | --- | --- | --- |
+| [fix](skills/fix/SKILL.md) | Turn an issue into the best PR a maintainer can open: cause found from the code and its history, held to a bar beyond CI, compared with other PRs, described for people and agents. Generic; a project skill adds the specifics. | draft |
 | [bootstrap-review](skills/bootstrap-review/SKILL.md) | Review a twbs/bootstrap pull request or branch the way a core maintainer does: evidence for every finding, then approve, request changes or close. | draft |
 | [bootstrap-fix](skills/bootstrap-fix/SKILL.md) | Turn a twbs/bootstrap issue into a fix branch and its PR description, or say why no fix should be made. Installed with bootstrap-review. | draft |
 

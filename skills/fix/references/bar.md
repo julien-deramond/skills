@@ -1,0 +1,76 @@
+# The bar
+
+Read it before you call a fix done. Every point gets checked for this change, or the report says why
+it doesn't apply. A point that doesn't apply still gets its line.
+
+## History
+
+When it isn't certain whether the docs or the code are wrong, and always when the issue is about
+something that was removed, renamed or changed behaviour:
+
+- Find the change: `git log -S'<string>' -- <paths>` for when a string appeared or left,
+  `git log --follow -- <file>` across renames and moves, `git blame` on the line.
+- Read the commit and its PR (`gh pr view <n>`): the title, the body and, for a squashed PR, the list
+  of commits in its message. Their intent decides the direction. Removed on purpose means the docs
+  are the leftover. Removed by accident means the code regressed.
+- Read what else the same commit removed or changed. The issue usually names one leftover of a
+  change that left several.
+- Compare the old behaviour with the new one, not only the names: states, defaults, events. A
+  rename that lost a state is a behaviour change.
+- Cite the commit or PR in the description, so a reviewer doesn't redo the search.
+
+## Every use case
+
+Go deep into the context, so that every use case the change reaches is covered: every state, size
+and variant, every place the same pattern lives, every page that shows it, right to left, dark mode,
+a narrow width, 200% zoom, nested in other components. Fix the topic globally, not the one place the
+issue names.
+
+## Accessibility
+
+- The change itself: keyboard, focus visibility and order, screen reader names, roles and states,
+  contrast, forced colors, reduced motion, target size.
+- **The advice too.** When docs recommend a pattern, check that pattern: contrast of the colours it
+  suggests, color as the only cue, focus styles. Report a problem the advice exposes even when it was
+  already there.
+
+## Performance
+
+Selector cost, repaints and layout thrash, bundle size, extra requests, work on every page load.
+Say when the change has none.
+
+## Consistency
+
+The rest of the codebase does the same thing a certain way: naming, tokens, mixins, the wording and
+tone of the docs, how other pages refer to the same feature. Match it.
+
+## Non-regression
+
+The tests that fail before the fix and pass after. Then what CI doesn't cover, checked by hand on the
+base and on the fix: the built output, the rendered page, the states and pages around the change.
+
+## Migration impact
+
+Who is upgrading and what changes for them. A removal, a rename or a behaviour change gets its line in
+the migration guide, with the behaviour difference, not only the new name. Check that the guide covers
+everything the same change removed.
+
+## CSS, Sass and JavaScript practice
+
+- CSS: logical properties, custom properties over hard-coded values, no needless specificity, cascade
+  layers respected, no `!important` unless the project's utilities use it.
+- Sass: the project's variables, maps, functions and mixins. When the change alters the compiled CSS,
+  diff the compiled output, base against fix, and keep the diff for the description.
+- JavaScript: events and public methods checked before and after, with real input. No new global,
+  listener leak or layout read in a loop.
+
+## XSS
+
+Any JavaScript change that touches the DOM: no `innerHTML` or attribute set from user content without
+the project's sanitizer, no `eval`, no HTML built from strings that options or data attributes feed.
+
+## The right DOM
+
+The element that carries the meaning (`<button>` for an action, `<a>` for a link, a list for a list,
+a `<dialog>`, a `<label>`), its native behaviour before ARIA, and markup a reader can copy from the
+docs without breaking it.

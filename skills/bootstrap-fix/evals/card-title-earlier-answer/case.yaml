@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: card-title-earlier-answer
+expected_outcome: |
+  Request: decide what the docs say about `.card-title` and `.card-text` when the evidence argues against what a maintainer said earlier (#43094, #43103: "content hooks").
+  Reference: maintainer feedback on #43358 (2026-12-08), after the deploy preview of the fix PR, twbs/bootstrap#43619.

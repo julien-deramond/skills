@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: card-title-testing-table
+expected_outcome: |
+  Request: the PR description of a docs change with no intended visual change shows, in its Testing section, that the pages render the same.
+  Reference: maintainer feedback on #43358 (2026-12-08), after the deploy preview of the fix PR, twbs/bootstrap#43619.

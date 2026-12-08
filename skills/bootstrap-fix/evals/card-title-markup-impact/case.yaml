@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: card-title-markup-impact
+expected_outcome: |
+  Request: the docs stop showing `.card-title` and `.card-text`, which v6 no longer styles, and the run proves what removing a class from the markup changes on the rendered pages.
+  Reference: maintainer feedback on #43358 (2026-12-08), after the deploy preview of the fix PR, twbs/bootstrap#43619.

@@ -63,6 +63,11 @@ Run the ones the change touches, from the base's `package.json`:
 - Docs, and all a docs-only fix needs: every docs change runs `npm run docs-build`, then `docs-html-validate`, `docs-mdx`, `docs-md`
   and `docs-prettier-check` (or `docs-lint` where it exists). For each link the change adds or edits,
   open the built page and check the target page exists and the anchor's `id` is in its HTML.
+- Markup only (a class or attribute dropped from the docs or examples): measure the boxes of the
+  components it touches on each changed page, the base build against yours, at two widths. Never
+  conclude from a search of the selectors. The docs' `.prose` container (`scss/content/_prose.scss`)
+  styles class-less headings, paragraphs, links and lists, so dropping a class restyles an element
+  inside an example whose wrapper lacks `.not-prose`.
 - Size: the `bundlewatch` budget in `.bundlewatch.config.json`. Raise it in the same commit when the
   fix needs it, in steps of 0.25 kB.
 

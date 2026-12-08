@@ -3,7 +3,7 @@ name: fix
 description: Turn an issue in a front-end library or site into the best pull request a maintainer can open - the cause found from the code and its history, the right fix checked against every use case (performance, accessibility, consistency, regressions, migration, CSS/Sass/JavaScript practice, XSS, the right DOM), compared with the other open PRs, and a PR description written for people and agents. Use it whenever asked to fix an issue or prepare a PR from one, in any project. A project skill (bootstrap-fix for twbs/bootstrap) adds that project's specifics on top; load this one with it.
 metadata:
   author: Julien Déramond
-  version: "2026.12.7"
+  version: "2026.12.8"
   status: draft
   category: fix
 ---
@@ -40,7 +40,10 @@ one on the bar.
 3. **Reproduce, then find the cause** and every place the same cause lives. Fix the cause, never the
    symptom the title names, and fix it everywhere it reaches.
 4. **Choose the direction.** One clear fix is one branch. Several reasonable fixes (a maintainer's
-   "A or B") are one branch each, three at most. Weigh what each costs and buys.
+   "A or B") are one branch each, three at most. Weigh what each costs and buys. When the evidence
+   argues against something a maintainer said in public (an answer, a merged PR), that's their
+   decision: one branch per direction, and the analysis says what the earlier answer was and why the
+   evidence differs.
 5. **Write the fix**: the smallest change in the place that already handles the case, in the
    project's idiom, with its test and its docs.
 6. **Hold it to the bar** ([references/bar.md](references/bar.md)): every point, each one checked

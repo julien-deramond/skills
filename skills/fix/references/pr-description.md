@@ -57,6 +57,10 @@ when several things got the same check (each link and where it goes, each size a
 Never one paragraph that strings checks, URLs and values together. Shorten a long value to the part
 that matters when the rest is obvious.
 
+For a change with no intended visual change (docs, markup), the evidence is the measured "same size
+on base and fix": a small table of the pages, the elements measured and the result. Each difference
+it finds gets its cause in a bullet below the table.
+
 Leave out:
 
 - What CI runs (lint, unit tests, the build).

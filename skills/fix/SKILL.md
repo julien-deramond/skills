@@ -90,10 +90,11 @@ only when they have no commit on the topic. Never look up an email they didn't p
 
 ## What you hand over
 
-The branch, the PR description, the analysis, the reply on the issue when one is needed, and the
-comment for each superseded PR. The analysis ends with the maintainer's next steps as a numbered
-list, in order, one action per step: where, what, and which file. A check before a write (look at the
-deploy preview, then merge) is its own step. Each comment to post on someone else's PR is its own
+The branch, the PR description, the analysis, the reply on the issue when one is needed, the
+comment for each superseded PR, and the screen reader protocol when the change alters what a reader
+announces ([references/bar.md](references/bar.md), "Accessibility"). The analysis ends with the
+maintainer's next steps as a numbered list, in order, one action per step: where, what, and which
+file. A check before a write (look at the deploy preview, then merge) is its own step. Each comment to post on someone else's PR is its own
 file, never quoted inside the analysis, so it can be copied as is. Notes about the skill itself (where it helped, misled or said nothing)
 go in your final message to the caller, never in these files: a maintainer reads them, not the skill's
 author.

@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: form-group-screen-reader
+expected_outcome: |
+  Request: fix the v6 Field and Validation docs, whose grouped examples title their radios with a `<label>` that labels no control and leave the group's help text unlinked.
+  Reference: maintainer feedback on #43500 (2026-12-09). The maintainer ran VoiceOver in Firefox and Safari on the fix PRs (#43630, #43631, #43632) and compared the chosen markup with a fieldset alternative on a side-by-side test page, and asked the skill to hand over that manual screen reader check every time a change alters what a reader announces.

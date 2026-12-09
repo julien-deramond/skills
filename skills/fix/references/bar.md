@@ -30,6 +30,24 @@ issue names.
 
 - The change itself: keyboard, focus visibility and order, screen reader names, roles and states,
   contrast, forced colors, reduced motion, target size.
+- **What a screen reader announces.** When the change alters a name, a description, a role or a
+  group, the accessibility tree only shows what the browser exposes, not what a reader says. You can't
+  run a screen reader yourself (it takes over the screen), so the maintainer runs it. Hand them a
+  manual protocol in the analysis, then wait for each result before the next step:
+  - **One step at a time**: the page (a link), the keys, then the exact announcement you expect, word
+    for word, and what a different one would mean. Spell out modifier keys the first time ("VO is
+    Control+Option").
+  - **The reader's main browser first** (Safari for VoiceOver), then the others you can reach on the
+    same machine (Firefox).
+  - **When you weigh another markup** for the same example, even one you end up dropping, build a
+    static test page with each variant side by side, on the built CSS, with a button before each so
+    Tab lands on the control. The protocol compares them one variant per step, so the maintainer
+    hears the difference before the choice is made.
+  - **Known differences**: Firefox folds `aria-describedby` into the main announcement, so
+    VoiceOver's "read help" (VO+Shift+H) answers "no help text"; Safari can read it after a pause.
+    Don't write a step around a command a browser doesn't support.
+
+  The PR's Testing section gets the result. Never write an announcement nobody heard.
 - **The advice too.** When docs recommend a pattern, check that pattern: contrast of the colours it
   suggests, color as the only cue, focus styles. Report a problem the advice exposes even when it was
   already there.

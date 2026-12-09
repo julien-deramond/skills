@@ -61,6 +61,11 @@ For a change with no intended visual change (docs, markup), the evidence is the 
 on base and fix": a small table of the pages, the elements measured and the result. Each difference
 it finds gets its cause in a bullet below the table.
 
+A screen reader check the maintainer ran gets its own `###` heading: the reader, the browser and the
+OS, what was done (Tab to the checkbox), and the exact announcement in quotes. Add the reader's caption
+screenshot as `<img width="450" alt="…">`, never at full width. When variants were compared, a table
+gives each markup and its announcement, with the part that differs in bold.
+
 Leave out:
 
 - What CI runs (lint, unit tests, the build).

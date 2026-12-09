@@ -57,6 +57,10 @@ One of these, with its evidence:
   when it shipped in a release, and keep "document it" as the second branch.
 - **Confirmed**: the bug, its cause, and the right fix. When there are several reasonable fixes, the
   directions (three at most) and the recommended one. Don't invent directions: one clear fix is one.
+  A confirmed bug whose fixes differ in design still doesn't wait on a maintainer. When a PR takes
+  one of the reasonable directions, measure it against that one and ask for its gaps; recommend
+  another only when the PR's can't fix the cause. Name the choice in the report so a maintainer can
+  overrule it.
 
 ## A PR against the conclusion
 
@@ -65,10 +69,10 @@ the PR's description is the issue.
 
 | The PR against the conclusion | Decision |
 | --- | --- |
-| The issue is refused, or waits on a maintainer | Close or comment, with the reason and the pointer (the docs, the duplicate, the issue to discuss first) |
+| The issue is refused, or waits on a maintainer | Close or comment, with the reason and the pointer (the docs, the duplicate, the issue to discuss first, or how a project gets it today without the change, such as the Utilities API for a new utility) |
 | The same fix: the same cause, every place it lives, its test and docs, nothing else, checks pass | Approve, with optional suggestions at most |
 | The same direction, and the gaps are small next to the PR (a missed place, a test, a docs line, the project's idiom, a rebase), so the author can close them in review | Request changes, each gap with its fix |
-| The same direction, but the gaps outweigh the PR (the right fix is several times its size, or it fixes 2 places of 11), or it has a visible regression or a wrong part; or the fix is wrong; or the author stopped answering. And the work is worth keeping (the cause, the report, the tests, the same change first) | Supersede it: the right fix on a branch of your own, with the author in a `Co-authored-by:` trailer and "Supersedes #<n>" in its description. The review says so and thanks the author |
+| The same direction, but the gaps outweigh the PR (the right fix is several times its size, or it fixes 2 places of 11), or it has a visible regression or a wrong part; or the fix is wrong; or the author stopped answering. And the work is worth keeping (the cause, the report, the tests, the same change first). Count the places each fix covers, and render what the PR changes, before you pick | Supersede it: the right fix on a branch of your own, with the author in a `Co-authored-by:` trailer and "Supersedes #<n>" in its description. The review says so and thanks the author |
 | Far from the conclusion, with nothing to keep | Close, with the reason and the pointer to the right fix |
 | A maintainer's open PR already fixes the same issue and says it supersedes this one | Close this one as superseded, with the pointer. Review the maintainer's PR for what it misses, and say how long the author has had no answer |
 | The PR merged or closed during the review, or before it started | See below |

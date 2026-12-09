@@ -81,10 +81,12 @@ the content.
    the checks in `bootstrap.md`?
 6. **Check, don't assume, as much as a fix is checked** ([conclusion.md](references/conclusion.md),
    "The same work"). Link the lines at the pinned commit. Measure instead of eyeballing: build the base
-   and the change and diff the compiled CSS, write a probe from scratch, read computed values, count a
-   component's events on both sides. Check the impact on every component the change touches, in all
-   its states, sizes, variants, docs usages and odd cases, and run the checks the change touches. For
-   a visual change, look at the rendering (the deploy preview, or your own build) next to the base.
+   and the change and diff the compiled CSS, write a probe from scratch, read computed values. For
+   JavaScript, count the component's own events (`<event>.bs.<component>`, not only DOM events) on both
+   sides, for an action that changes something and one that changes nothing. Check the impact on
+   every component the change touches, in all its states, sizes, variants, docs usages and odd
+   cases, and run the checks the change touches. For a visual change, look at the rendering (the
+   deploy preview, or your own build) next to the base.
 7. **Try to disprove each finding** before you keep it. Drop what doesn't survive. Mark what you
    couldn't verify as such. A claim about which rule wins (specificity, layer, source order) is
    measured in that state, not worked out on paper.

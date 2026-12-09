@@ -74,8 +74,10 @@ names, file names, metadata, where to push), follow it for the form and this ski
    Then find every place the same cause lives: the fix is global, never one component at a time.
 5. **Reach the conclusion** ([conclusion.md](../bootstrap-review/references/conclusion.md)). Refused
    or waiting on a maintainer (a feature needs a maintainer's yes in the issue first): say which, with
-   the reason, and stop. An open PR on the same issue gets the decision the table there gives it once
-   your fix is written and checked (after step 8), and the analysis says which.
+   the reason, and stop. A choice between existing directions (document or remove, say) isn't a
+   stop: write one branch per direction and recommend one. An open PR on the same issue gets the
+   decision the table there gives it once your fix is written and checked (after step 8), and the
+   analysis says which.
 6. **Choose the directions.** One clear fix is one branch. When there are several reasonable fixes
    (a maintainer's "we could do A or B", another open PR, a docs-only option), make one branch per
    direction, three at most, each from the upstream base. Don't invent directions.

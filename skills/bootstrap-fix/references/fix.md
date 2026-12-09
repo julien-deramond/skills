@@ -40,6 +40,11 @@ Bootstrap:
   option v6 removed, check `site/src/content/docs/guides/migration.mdx` maps it to its replacement,
   with the behaviour difference, and covers everything else the same commit removed. Keep
   `skills/bootstrap-v5-v6-migration/` in the repository in step with the guide.
+- **A removal of something v5 never had goes in the next alpha's section.** It breaks only users of
+  a v6 prerelease, so it doesn't belong in the v5-to-v6 changelog. Add it under the section for the
+  next prerelease (`## Alpha 3 changes` after alpha 2 shipped, "when you upgrade from alpha 2"), in
+  the form of the sections before it, creating the section when it doesn't exist yet. Check the tags
+  (`git tag --contains <commit>`) to know which releases shipped it.
 - **One topic, all of it.** Everything the topic reaches belongs in the branch. A different problem
   met on the way is a separate branch or a note in the report, never part of this fix.
 - **The other Bootstrap sites follow getbootstrap.com.** icons.getbootstrap.com and

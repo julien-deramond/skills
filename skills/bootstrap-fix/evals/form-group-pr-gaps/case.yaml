@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: form-group-pr-gaps
+expected_outcome: |
+  Fix: every grouped example in the v6 Field and Validation docs becomes a `<fieldset class="form-group">` with a `<legend class="form-label">`, and the Grouped help text is linked to its fieldset with `aria-describedby`.
+  The open PR #43502 goes the same direction but fixes only the two Field examples, so the gaps outweigh it: the fix supersedes it and credits its author, rather than asking for changes.
+  Reference: maintainer feedback on #43500 (2026-12-09). The maintainer opened #43630, which superseded #43502 with its author as co-author, and merged it.

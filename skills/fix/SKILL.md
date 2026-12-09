@@ -66,7 +66,14 @@ and its thread, never its code run).
   and anything useful from our description, so the work isn't lost.
 - **Theirs has something ours lacks.** Take it into ours knowingly (an idea, a case, a test), say so
   in the description, and credit them with a `Co-authored-by:` trailer (their GitHub noreply address).
-- **Ours covers theirs and more.** Keep ours. Credit them with `Co-authored-by:` when their work on
+- **The same direction, with small gaps.** The gaps are small next to their PR (a missed place, a
+  test, a docs line, the project's idiom, a rebase), so the author can close them in review.
+  Recommend their PR and write a review for it that asks for each gap with its fix. Ours stays the
+  reference, not a competing PR.
+- **The same direction, but the gaps outweigh theirs, or theirs breaks something.** Ours is several
+  times its size or fixes far more places (theirs fixes 2 of 11), or theirs has a visible regression
+  or a wrong part. Keep ours and supersede theirs. Measure before you pick: count the places each one
+  fixes, and render what theirs changes. Credit them with `Co-authored-by:` when their work on
   the issue was real effort worth crediting (they found the cause, wrote the same fix first), and
   say in the description that ours supersedes theirs. The comment for their PR is short, since our
   description already says everything: thank them, say it's superseded by our PR (`#NNNNN` until it

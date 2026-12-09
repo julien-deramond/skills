@@ -18,6 +18,12 @@ something that was removed, renamed or changed behaviour:
 - Compare the old behaviour with the new one, not only the names: states, defaults, events. A
   rename that lost a state is a behaviour change.
 - Cite the commit or PR in the description, so a reviewer doesn't redo the search.
+- **Document or remove?** When something exists but was never documented and the thread asks which
+  (opinions, no maintainer's answer), the history decides. It's a leaked internal when all of these
+  hold: it came in with a PR that wasn't about that API (a homepage, a docs page), it was never
+  documented, it has one internal use, and it goes against the component's own sizing or API rule.
+  Then recommend removal: keep the internal use looking the same with what already exists, and add a
+  migration line when it shipped in a release. Keep "document it" as the second branch.
 
 ## Every use case
 

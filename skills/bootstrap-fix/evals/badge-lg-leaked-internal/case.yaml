@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: badge-lg-leaked-internal
+expected_outcome: |
+  Decision: `.badge-lg` is a leaked internal (added by the v6 homepage PR #42672, never documented, one use on the homepage, padded in `rem` while badges size in `em`), so the recommended branch removes it, keeps the homepage badge the same size with utilities, and adds a line to the migration guide's next alpha section. Documenting it is the second branch.
+  The open PR #43377 removes it too but shrinks the homepage badge, has no migration line and conflicts with `main`, so the fix supersedes it and credits its author.
+  Reference: maintainer feedback on #43371 (2026-12-09).

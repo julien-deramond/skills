@@ -49,6 +49,12 @@ Bootstrap:
   only its own section's link.
 - **Backports are separate branches.** A v5 fix that v6 also needs, or the other way round, is a
   second branch on the other base, with the same direction name.
+- **A port of a merged fix keeps its wording.** When the fix already merged on the other line
+  (#42249 on `v5-dev`, ported to `main` for #41873), the merged text wins over the base's own style
+  rules (`AGENTS.md` asks for ASD-STE100 on `main`, say): a maintainer already approved it, and two
+  lines that word the same advice differently drift apart. Adapt only what the line needs: v6's page
+  paths (`/components/alert`, not v5's `/components/alerts`), class names, components. Say in the
+  analysis that you kept the wording over the style rule, and why.
 
 ## Checks
 
@@ -134,6 +140,16 @@ Drive the browser with Playwright (`chromium.launch()`). When you have to run it
 yourself, pass `--headless=new --use-mock-keychain --password-store=basic` and a throwaway
 `--user-data-dir`. Without them, macOS asks the person at the machine for keychain access. For a
 hover state, move the pointer and take a new screenshot after the move, never one from before it.
+
+Clip a docs screenshot to the section that changed, and look at every image before you hand it over:
+
+- `page.screenshot({ fullPage: true, clip })` takes page coordinates, but `locator.boundingBox()`
+  returns viewport ones. Add `scrollX` and `scrollY` (or read `getBoundingClientRect()` plus the
+  scroll in `page.evaluate`), or the clip lands on the top of the page. Two files of the same size
+  for a before and after that should differ are the sign.
+- The docs' navbar is sticky and covers the section in a full-page shot. Set `position: static` on
+  the page's sticky and fixed elements first, leaving the component under test alone (a
+  `.toast-container`, say).
 
 ## Branch and commit
 

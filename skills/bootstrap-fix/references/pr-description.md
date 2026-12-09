@@ -25,7 +25,8 @@ blocks keep their code as it is.
   `Refs #<n>` when it fixes part of it. Never link or name an issue in a private repository.
 - **Opening**: the problem and the fix in a few sentences. Link the page where the problem shows on
   getbootstrap.com, with its anchor (`https://getbootstrap.com/docs/6.0/utilities/colors/#colors`),
-  and the PR that caused it.
+  and the PR that caused it. A port opens with "This is the v6 port of #<n>" (or v5), names its
+  author, and says what differs from the merged PR.
 - **Before and after**, right after the opening, for a visual change: a two-column table
   (`| Before | After |`), one row per pair, then one sentence on what the pictures show.
 - **Then only what matters**: how it works where the diff doesn't say, why this approach over the

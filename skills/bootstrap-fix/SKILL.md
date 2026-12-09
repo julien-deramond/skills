@@ -3,7 +3,7 @@ name: bootstrap-fix
 description: Turn a twbs/bootstrap issue into a fix a maintainer can open as a pull request in minutes - reproduce it, find the cause, write the smallest fix in the project's conventions with its test, and write the PR description - or say why no fix should be made. Use it whenever asked to fix or analyze a Bootstrap issue ("fix #<n>", "prepare a branch for this bug", "is #<n> a real bug, and what should we do?"), to prepare the alternative approach a review asked for, to compare competing directions as working branches, or to write or rewrite the description of a Bootstrap PR. Covers v6 (`main`), v5 (`v5-dev`) and the frozen docs (`gh-pages`). Load it with fix (the generic bar and description rules), and install it with bootstrap-review, whose references it reads.
 metadata:
   author: Julien Déramond
-  version: "2026.12.8"
+  version: "2026.12.9"
   status: draft
   category: fix
 ---
@@ -55,6 +55,9 @@ names, file names, metadata, where to push), follow it for the form and this ski
 1. **Pin the line.** Find which release line the issue is about and read the code there: `main` is
    v6, `v5-dev` is v5, `gh-pages` holds the frozen docs of old versions (`docs/5.2`, `docs/4.6`).
    The branches were renamed on 2026-10-08: older threads use `main` for v5 and `v6-dev` for v6.
+   An issue whose fix merged on `v5-dev` stays open even with `Closes #<n>`: GitHub closes issues
+   only from the default branch, `main`. Then the work left is the v6 port (fix's "Other PRs", "Already
+   merged on another release line"), and its PR says `Fixes #<n>` when it's the last line to fix.
 2. **Read the whole thread and look for related work**: the comments, the items it links,
    duplicates and earlier answers (`gh search issues "<key words>" -R twbs/bootstrap`), and other open
    PRs or branches on the same issue or files (`gh search prs "<key words>" -R twbs/bootstrap`). Note

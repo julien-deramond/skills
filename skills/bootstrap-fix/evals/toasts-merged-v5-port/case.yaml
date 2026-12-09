@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: toasts-merged-v5-port
+expected_outcome: |
+  Request: port to v6 (`main`) a docs fix that already merged on v5 (`v5-dev`, #42249) for an issue that stayed open, since GitHub closes issues only from the default branch.
+  Reference: maintainer feedback on #41873 (2026-12-09), after the v6 port was opened as twbs/bootstrap#43627.

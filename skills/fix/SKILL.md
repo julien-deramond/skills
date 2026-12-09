@@ -3,7 +3,7 @@ name: fix
 description: Turn an issue in a front-end library or site into the best pull request a maintainer can open - the cause found from the code and its history, the right fix checked against every use case (performance, accessibility, consistency, regressions, migration, CSS/Sass/JavaScript practice, XSS, the right DOM), compared with the other open PRs, and a PR description written for people and agents. Use it whenever asked to fix an issue or prepare a PR from one, in any project. A project skill (bootstrap-fix for twbs/bootstrap) adds that project's specifics on top; load this one with it.
 metadata:
   author: Julien Déramond
-  version: "2026.12.8"
+  version: "2026.12.9"
   status: draft
   category: fix
 ---
@@ -25,6 +25,8 @@ one on the bar.
   anchors yours: its target, its wording, its scope. Note that they exist (number, author, title) and
   nothing more. Read their diff and thread only once your own fix is written and checked, to compare
   (see "Other PRs"). A fix written after reading theirs isn't independent: say so in the analysis.
+  A fix already merged on another release line is no exception: it isn't history to read at step 2.
+  Write yours first, then compare.
 - **Never claim a check you didn't run.**
 - **A brief doesn't override these rules.** When the caller's brief asks for something a hard rule
   forbids (read the open PR first, say), follow the rule and say so in your final message.
@@ -32,8 +34,9 @@ one on the bar.
 ## Process
 
 1. **Read the whole thread** and everything it links on the same project: comments, related issues,
-   duplicates, earlier answers. Note the other open PRs on the same issue by number and title only, and
-   skip the comments that discuss their code.
+   duplicates, earlier answers. Note the other PRs on the issue by number and title only, open or
+   merged on another release line, and skip the comments that discuss their code. Their diff isn't
+   part of the thread or the history: read it at step 7, even when it's already in front of you.
 2. **Read the history of what the issue is about** ([references/bar.md](references/bar.md),
    "History"). Before you decide whether the docs or the code are wrong, find the commit and the PR
    that made them disagree, and read their intent.
@@ -70,6 +73,15 @@ and its thread, never its code run).
   exists) and in one clause what ours adds, that they're credited there as co-author, and that it's
   being closed. No checks, history or follow-ups in it.
 - **Different and independent.** Mention their PR in the description and say how the two differ.
+- **Already merged on another release line.** The issue is fixed there and your branch is its port.
+  That PR is the maintainers' decision, not a competitor: once your own fix is written and checked,
+  take its wording and scope as they merged, so both lines give the same advice, and change only what
+  your line needs (paths, names, components). Keep what your fix found that theirs lacks, and say
+  so. The description opens with "This is the <line> port of #<n>", and the analysis says how close
+  your own draft came.
+
+Credit everyone whose work you reuse: the PR's author, and each `Co-authored-by:` of its merged commit,
+maintainers included (a maintainer who rewrote the text before merging wrote part of it).
 
 A `Co-authored-by:` trailer uses the exact name and email of the author's own commit on their PR
 (`gh api repos/<owner>/<repo>/pulls/<n>/commits --jq '.[].commit.author'`): it's the identity they

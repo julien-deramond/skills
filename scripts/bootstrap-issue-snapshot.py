@@ -49,12 +49,11 @@ def item(number, cutoff):
     return "\n".join(doc), text + "\n".join(c["body"] for c in comments)
 
 
-def main():
-    number, cutoff, base_commit, out = sys.argv[1:5]
-    out = Path(out)
-    (out / "github").mkdir(parents=True, exist_ok=True)
+def write_github(number, cutoff, github):
+    """Write the issue and each item it references into <github>, as they were at the cutoff."""
+    github.mkdir(parents=True, exist_ok=True)
     doc, text = item(number, cutoff)
-    (out / "github" / f"issue-{number}.md").write_text(doc)
+    (github / f"issue-{number}.md").write_text(doc)
     refs = re.findall(r"(?<![\w/])#(\d{4,6})\b", text) + re.findall(r"github\.com/twbs/bootstrap/(?:issues|pull)/(\d+)", text)
     for ref in sorted({int(r) for r in refs} - {int(number)}):
         try:
@@ -62,7 +61,13 @@ def main():
         except subprocess.CalledProcessError:
             continue
         if ref_doc:
-            (out / "github" / f"ref-{ref}.md").write_text(ref_doc)
+            (github / f"ref-{ref}.md").write_text(ref_doc)
+
+
+def main():
+    number, cutoff, base_commit, out = sys.argv[1:5]
+    out = Path(out)
+    write_github(number, cutoff, out / "github")
     base = out / "base"
     base.mkdir(exist_ok=True)
     archive = subprocess.run(["git", "-C", str(CLONE), "archive", base_commit], check=True, capture_output=True).stdout

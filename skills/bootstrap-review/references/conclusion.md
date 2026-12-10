@@ -28,19 +28,26 @@ Do all of it before you decide, in this order:
 7. **Try to disprove each claim** before you keep it.
 
 **Stop early for the same reasons on every way in**, and give the reason: the item is suspicious, it's a
-question, a duplicate or already fixed (with the link), it doesn't reproduce, it's a feature nobody on
-the team agreed to yet, or, for a PR, it doesn't build, fails lint, or targets the wrong branch or
+question, a duplicate or already fixed (with the link), it doesn't reproduce, it's a feature that doesn't
+belong in Bootstrap, or, for a PR, it doesn't build, fails lint, or targets the wrong branch or
 repository. Don't run the rest of the work after a stop.
+
+**Judge a feature before you build or review it.** A new class, option, variable, utility or component
+is a feature. First decide whether it belongs in Bootstrap, from its history (earlier requests for it,
+refusals, removals, what maintainers said, in issues, PRs and commits) and the project's philosophy
+(what belongs in the core, and what a project can add for itself with the Sass maps and the utility
+API). If it doesn't belong, refuse it with those reasons and the pointer. If it does, write the branch
+with the implementation for an issue, or review the code for a PR. A feature doesn't wait for a
+maintainer's yes.
 
 ## The conclusion
 
 One of these, with its evidence:
 
 - **Refused**, with one reason: by design (the docs say so), already fixed (the commit or PR), can't
-  reproduce, a duplicate (the issue), a question or a support request, out of scope, a v5 change that
-  isn't a patch-level fix, or more code than the problem justifies.
-- **Waiting on a maintainer**: a feature (a new class, option, variable, utility or component) with no
-  maintainer's yes in the issue, or a choice of scope, design or breaking change. Give the options and
+  reproduce, a duplicate (the issue), a question or a support request, out of scope, a feature that doesn't
+  belong in Bootstrap, a breaking change on v5, or more code than the problem justifies.
+- **Waiting on a maintainer**: a choice of scope, design or breaking change. Give the options and
   the one you recommend. When the options are implementations, each one is a direction.
   Opinions in the thread aren't a maintainer's answer. When the choice is to document or remove
   something that exists but was never documented, its history picks the one you recommend. It's a

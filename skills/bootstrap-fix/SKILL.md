@@ -3,7 +3,7 @@ name: bootstrap-fix
 description: Turn a twbs/bootstrap issue into a fix a maintainer can open as a pull request in minutes - reproduce it, find the cause, write the smallest fix in the project's conventions with its test, and write the PR description - or say why no fix should be made. Use it whenever asked to fix or analyze a Bootstrap issue ("fix #<n>", "prepare a branch for this bug", "is #<n> a real bug, and what should we do?"), to prepare the alternative approach a review asked for, to compare competing directions as working branches, or to write or rewrite the description of a Bootstrap PR. Covers v6 (`main`), v5 (`v5-dev`) and the frozen docs (`gh-pages`). Load it with fix (the generic bar and description rules), and install it with bootstrap-review, whose references it reads.
 metadata:
   author: Julien Déramond
-  version: "2026.12.9"
+  version: "2026.12.10"
   status: draft
   category: fix
 ---
@@ -73,8 +73,10 @@ names, file names, metadata, where to push), follow it for the form and this ski
    base. Find the line that causes it. The issue's title often names the symptom: fix the cause.
    Then find every place the same cause lives: the fix is global, never one component at a time.
 5. **Reach the conclusion** ([conclusion.md](../bootstrap-review/references/conclusion.md)). Refused
-   or waiting on a maintainer (a feature needs a maintainer's yes in the issue first): say which, with
-   the reason, and stop. A choice between existing directions (document or remove, say) isn't a
+   or waiting on a maintainer: say which, with the reason, and stop. A feature request isn't a stop:
+   judge first whether it belongs in Bootstrap, from the project's history (earlier requests,
+   refusals, removals, what maintainers said) and its philosophy. If it doesn't, refuse it with those
+   reasons. If it does, write the branch with the implementation. A choice between existing directions (document or remove, say) isn't a
    stop: write one branch per direction and recommend one. An open PR on the same issue gets the
    decision the table there gives it once your fix is written and checked (after step 8), and the
    analysis says which.

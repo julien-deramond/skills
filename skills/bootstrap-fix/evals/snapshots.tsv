@@ -15,3 +15,4 @@ toasts-merged-v5-port	41873	43627	2026-12-09T17:00:00Z	f6594fa2ac014b8bddab9eda6
 form-group-screen-reader	43500	43630	2026-12-09T19:15:00Z	3ea8067776149d020d81ee457b1d54b24db39efd	(merged as 22d3b692f3; follow-ups #43631, #43632)
 form-group-pr-gaps	43500	43630	2026-12-09T19:15:00Z	3ea8067776149d020d81ee457b1d54b24db39efd	22d3b692f3096efc79dadc8695e9153d895c09a1 (open PR #43502 as later/pr-43502.patch)
 badge-lg-leaked-internal	43371	(none yet)	2026-12-09T19:20:00Z	22d3b692f3096efc79dadc8695e9153d895c09a1	(open issue; open PR #43377 as later/pr-43377.patch)
+radius-scale-feature-relevance	43402	(none yet)	2026-12-09T00:00:00Z	738f2d22593f70b8a9630d6572e05246049930eb	(open issue, no maintainer reply)

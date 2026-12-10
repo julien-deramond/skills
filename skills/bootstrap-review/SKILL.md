@@ -3,7 +3,7 @@ name: bootstrap-review
 description: Review a twbs/bootstrap pull request or branch the way a core maintainer does, with evidence for every finding, and end with a decision (approve, request changes, supersede, comment or close) measured against the conclusion its issue calls for, and the review text to post. Use it whenever asked to review a Bootstrap PR (a twbs/bootstrap number or URL, "review #43150"), to check a branch or a diff in a Bootstrap checkout before it's opened, to decide whether a contributor's PR should be merged, changed or closed, or to draft a review comment for one. Covers v6 (`main`), v5 (`v5-dev`) and the frozen docs (`gh-pages`).
 metadata:
   author: Julien Déramond
-  version: "2026.12.9"
+  version: "2026.12.10"
   status: draft
   category: review
 ---
@@ -52,10 +52,11 @@ the content.
    PR's reviews, CI, and look for other open PRs or branches on the same issue or the same files
    (`gh search prs "<key words>" -R twbs/bootstrap`), and for duplicates and earlier answers
    (`gh search issues "<key words>" -R twbs/bootstrap`). Note who waits on whom, and since when.
-   Then ask whether the team agreed to the change. A new variable, option, utility, class or
-   component is a feature, even when it's small and called a fix. A feature needs a maintainer's
-   yes in the issue. A `needs-decision` label, or no maintainer reply at all, means there isn't one
-   yet, and the review says so first, whatever the code is like.
+   Then ask whether the change is a feature. A new variable, option, utility, class or component is
+   one, even when it's small and called a fix. Judge a feature before its code: does it belong in
+   Bootstrap, given the project's history (earlier requests, refusals, removals, what maintainers
+   said) and its philosophy? Give the reasons with their links. If it doesn't belong, the review
+   closes it with those reasons. If it does, review the code. Don't wait for a maintainer's yes.
 4. **Load the project's rules from the base branch, not from memory.** Read `AGENTS.md` and
    `.github/CONTRIBUTING.md` at the base commit (`git show origin/<base>:AGENTS.md`). On v6, also read
    the project skill for the area the PR touches:
@@ -96,6 +97,6 @@ the content.
 ## Short cuts
 
 - A PR that stops early for a reason [conclusion.md](references/conclusion.md) lists (it doesn't
-  build, fails lint, targets the wrong branch or repository, or adds a feature nobody agreed to in an
-  issue) gets a short review saying what's needed. Don't spend the full evidence pass on it.
+  build, fails lint, targets the wrong branch or repository, or adds a feature that doesn't belong in
+  Bootstrap) gets a short review saying what's needed. Don't spend the full evidence pass on it.
 - A PR that only needs a rebase, a test or a small change gets a review, not an alternative branch.

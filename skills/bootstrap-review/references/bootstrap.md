@@ -10,9 +10,9 @@ with this one, they win.
   logical properties, modern CSS. **v5 is `v5-dev`**: JavaScript, Karma, RTLCSS, and a browser floor
   that rules out `:has()` and `:is()`. **`gh-pages`** holds the frozen docs of old versions
   (`docs/5.2`, `docs/4.6`), changed only by PRs on that branch.
-- v5 takes bug fixes that change no default and no output that users override: nothing that
-  changes Reboot, the default variables or the default rendering in a patch release. A feature or a
-  default change goes to v6.
+- v5 takes bug fixes, and features that break nothing: a fix ships in a patch release, a feature in
+  a future minor (5.4.0, say). Nothing on v5 changes Reboot, the default variables, the default
+  rendering or any output users override. That's a breaking change, and it goes to v6.
 - A v5 fix for a bug that v6 also has needs a v6 change too: say whether this PR should be
   forward-ported, and by whom. A v5 PR for something v6 already solves is closed with a pointer.
 - A v6 change that breaks markup, a class, a variable or an option needs its line in the migration
@@ -77,8 +77,9 @@ with this one, they win.
 
 ## Scope and the pull request itself
 
-- A feature, a new option or a new utility needs an issue where the team agreed to it. Without one,
-  the review asks for the issue first, or closes the PR with that pointer.
+- A feature, a new option or a new utility is judged first on whether it belongs in Bootstrap, from
+  the project's history and philosophy, and only then on its code. One that doesn't belong is closed
+  with the reasons.
 - Unrelated changes go in separate PRs. Formatting changes to files the fix doesn't need are
   reverted.
 - The title and description name the real change. The closing keyword is right: `Fixes #n` only

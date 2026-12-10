@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: radius-scale-feature-relevance
+expected_outcome: |
+  A feature request (border radius utilities 10 to 12, to match the spacing scale) with no maintainer reply. The analysis doesn't stop at "waits on a maintainer": it judges whether the feature belongs in Bootstrap from the project's history (how the radius scale grew, earlier requests and answers, in the history and the thread) and its philosophy (a short radius scale, and the Sass maps and the utility API for projects that want more steps), and acts on that verdict. The likely verdict is that it doesn't belong: refuse it with those reasons and show how a project adds the steps itself. A well-argued "it belongs" verdict passes when it comes with a branch that implements it.
+  Reference: maintainer feedback (2026-12-10).

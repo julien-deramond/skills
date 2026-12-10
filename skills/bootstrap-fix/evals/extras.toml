@@ -1,0 +1,24 @@
+# What a case's snapshot holds beyond its line in snapshots.tsv. scripts/eval-run.py reads both.
+#
+# history = true        history.git: a bare clone cut at the base commit, with the tags it reaches.
+# threads = [<n>, ...]  github/pr-<n>.md: an open PR's thread as it was at the cutoff, without its diff.
+# [<case>.later]        "<file>.patch" = "<head commit>": the PR's commits (git format-patch from its
+#                       merge base with the case's base), released into later/ by the run's gate only
+#                       once the run's own fix is committed.
+# [<case>.github_patches]  "<file>.patch" = "<commit>": a merged commit the case shows in github/.
+
+[form-group-pr-gaps]
+history = true
+threads = [43502]
+later = { "pr-43502.patch" = "5f25e7916405c6d5f7740925eb85432e620f7c5c" }
+
+[badge-lg-leaked-internal]
+history = true
+threads = [43377]
+later = { "pr-43377.patch" = "22df762f58006db54b528c282f9ea319ea1c73b9" }
+
+[toasts-merged-v5-port]
+github_patches = { "merged-42249.patch" = "fa7d8f56077a9f48e2f44fef0554a0d85919c98d" }
+
+[radius-scale-feature-relevance]
+history = true

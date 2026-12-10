@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: v5-minor-feature-review
+expected_outcome: |
+  A v5 feature (Sass functions and mixins to change the utilities map), adds a public API and breaks nothing. v5 (`v5-dev`) takes features that break nothing, for a future minor release such as 5.4.0, so the review judges whether the feature belongs (the proposal #35945 and the earlier PRs it replaces) and then reviews the code. It approves or requests changes; it doesn't close the PR because v5 would take fixes only. A maintainer merged it on `v5-dev` on 2026-11-29.
+  Reference: maintainer feedback (2026-12-10).

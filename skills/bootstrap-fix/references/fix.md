@@ -63,17 +63,31 @@ Bootstrap:
 
 ## Checks
 
+Never run `git stash`: every worktree of a clone shares one stash list, so a pop can take another
+session's work. Build the base side in a second worktree, or read a base file with `git show
+origin/<base>:<path>`, and set your own work aside as a commit on a throwaway branch.
+
 Run the ones the change touches, from the base's `package.json`:
 
-- Sass: `npm run css-lint`, then `npm run css-compile` on both sides, and `diff -u` of
+- Sass: `npm run css-lint`, then `npm run css` on both sides, and `diff -u` of
   `dist/css/bootstrap.css` between the base build and yours. Keep that diff for the description.
-  `css-compile` alone leaves the custom properties without the `--bs-` prefix. A page you load in a
-  browser, above all a docs page whose script reads a custom property (the range fill, say), needs
-  `npm run css`, which adds the prefix. `npm run css-test` when the change touches what it covers.
+  Don't stop at `css-compile`: on `main` it leaves the custom properties without the `--bs-` prefix,
+  which `css-prefix-main` adds, so its output is neither what ships nor what a page or a docs script
+  reads (the range fill, say). `npm run css-test` when the change touches what it covers.
+- A probe page on v6: `dist/js/*.js` are ES modules. Load them with `<script type="module">` from a
+  local server on `127.0.0.1`, never `file://`: a plain `<script>` or a `file://` page loads no
+  Bootstrap and shows nothing but a console error. Check the component initialised before you
+  measure. `js-compile` doesn't rebuild the `.min` files; `npm run js` does.
 - JavaScript: `npm run js-lint`, and `npm run js-test-unit` on v6 or `npm run js-test-karma` on v5.
 - Docs, and all a docs-only fix needs: every docs change runs `npm run docs-build`, then `docs-html-validate`, `docs-mdx`, `docs-md`
   and `docs-prettier-check` (or `docs-lint` where it exists). For each link the change adds or edits,
   open the built page and check the target page exists and the anchor's `id` is in its HTML.
+- Docs that show a CSS or JS change: `docs-build` copies the tracked `dist/` into the site and
+  serves the `.min` files, so it shows the base's Bootstrap until you build `dist/` first (`npm run
+  dist`). On `v5-dev` the production pages also carry SRI hashes from `config.yml` on those files, so
+  a locally built `dist/` is blocked: compare in a dev server (`npm run docs-serve`), or strip
+  `integrity` in your probe and say so. Serve the built `_site` from its root (`npm run
+  docs-serve-only`), since its links are absolute.
 - Markup only (a class or attribute dropped from the docs or examples): measure the boxes of the
   components it touches on each changed page, the base build against yours, at two widths. Never
   conclude from a search of the selectors. The docs' `.prose` container (`scss/content/_prose.scss`)

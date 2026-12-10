@@ -72,6 +72,8 @@ tone of the docs, how other pages refer to the same feature. Match it.
 
 The tests that fail before the fix and pass after. Then what CI doesn't cover, checked by hand on the
 base and on the fix: the built output, the rendered page, the states and pages around the change.
+Build the base side in a second worktree or from `git show <base>:<path>`, never with `git stash`:
+worktrees of one clone share one stash list, so a pop can take another session's work.
 
 A change to markup alone (a class or attribute removed, an element swapped) is checked by measuring
 the rendered boxes of every element it touches, on the base and on the fix, at two widths, or by

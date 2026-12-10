@@ -37,6 +37,9 @@ with this one, they win.
   the PR that needs it, in steps of 0.25 kB.
 - When the compiled CSS changes, the review shows the diff of `dist/css/bootstrap.css` built on both
   sides (and `bootstrap.rtl.css` on v5 when the change touches direction).
+- To see a branch in a browser, build `dist/` first: the docs build serves the tracked `dist/` (with
+  SRI hashes on `v5-dev`), and v6's `dist/js/*.js` load only as `<script type="module">` over a local
+  server, never `file://`.
 
 ## JavaScript
 

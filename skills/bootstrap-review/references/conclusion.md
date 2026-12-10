@@ -98,3 +98,15 @@ When an analysis, a fix or a review of the same issue already exists, do the wor
 When yours differs, say which one is right and why. Also read the other findings on the same files and
 lines (sibling folders and earlier reviews) and say whether yours agrees: a helper approved on one
 case may have an overflow or browser case already measured elsewhere.
+
+A re-run starts from what moved since the last one:
+
+- **The base.** List what landed on it on the touched files (`git log <old base>..origin/<base> --
+  <paths>`), and redo the measurements those commits can move, sizes and budgets included.
+- **The head.** When neither the head nor the touched base files moved, re-run the probes and the
+  tests, and say the rest carries over from the earlier run rather than redoing it.
+- **Our own earlier branch.** It's our work, not another PR to keep out of view: rebase it on today's
+  base, check it in full, and keep its `Co-authored-by:` trailers. Rewrite it only when the base
+  change makes it wrong, and say which you did.
+- **Engines.** Record the browser and engine versions with every measurement, since a Playwright
+  update alone can change a number.

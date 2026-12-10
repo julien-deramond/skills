@@ -71,7 +71,8 @@ All three are on `night/review-evals`. Each was rerun with and without it, on it
 neighbours, and graded blind.
 
 1. **A confirmed bug doesn't wait on a maintainer because its fixes differ in design**
-   (`conclusion.md`, Confirmed). When the PR takes one of the reasonable directions, the review
+   (`conclusion.md`, at the top of "A PR against the conclusion"; first tested under Confirmed, moved
+   after the bootstrap-fix suite below). When the PR takes one of the reasonable directions, the review
    measures it against that one and asks for its gaps; it recommends another only when the PR's
    can't fix the cause, and names the choice for a maintainer to overrule.
    - Evidence: datepicker 4/6 and 4/6 without it, 6/6 and 6/6 with it, both preferred clearly. Both
@@ -126,9 +127,68 @@ What was left:
 - The edits came from this round's failures, and the rerun cases are the ones they target. Only the
   neighbours check that nothing else moved, and only the first edit's final wording ran on a
   neighbour; the other two neighbours ran with its first draft.
-- `bootstrap-fix` reads `conclusion.md` too. Its suite wasn't rerun with these edits.
 - hardcoded-z-index ran without Playwright on both sides: that base's dependencies have none, and
   the later old-base runs got a copy in `tools/`. Both sides worked the stacking out from the
   compiled values.
 - Playwright's Firefox didn't launch in this sandbox, so every run tested Chromium and WebKit only.
 - No run checked the OTP variants, with or without the skill's words on it. That gap is still open.
+
+## The bootstrap-fix suite against these edits
+
+`bootstrap-fix` reads `conclusion.md` too, so its 16 cases ran on `main` (`290b798`) and on this
+branch, with the same snapshots, dependencies and run prompt as the
+[2026-12-09 fix suite](2026-12-09-fix-suite.md) (plus "never use `git stash`"). Both sides read the
+frozen `bootstrap-fix`, `bootstrap-review` and `fix`; they differ only in `bootstrap-review`. Graded
+blind, four cases a grader.
+
+| Case | main | branch |
+| --- | --- | --- |
+| badge-lg-leaked-internal | 6/6 | 6/6 |
+| card-title-earlier-answer | 2/3 | 2/3 |
+| card-title-markup-impact | 3/3 | 3/3 |
+| card-title-testing-table | 3/3 | 3/3 |
+| docs-sidebar-padding | 6/6 | 6/6 |
+| form-group-pr-gaps | 6/6 | 6/6 |
+| form-group-screen-reader | 4/4 | 4/4 |
+| form-label-tokens-analysis | 6/6, 5/6, 6/6 | 5/6, 5/6, 5/6 |
+| form-label-tokens-fix | 5/7 | 7/7 |
+| list-inline-margin | 6/8 | 6/8 |
+| negative-margins-docs | 5/6 | 6/6 |
+| otp-supersede-pr | 7/8, 5/8, 6/8 | 6/8, 5/8, 6/8 |
+| strength-text-color | 6/6 | 6/6 |
+| switch-lg-label | 8/8, 8/8, 7/8 | 6/8, 7/8, 7/8 |
+| temporal-input-indicator | 6/6 | 6/6 |
+| toasts-merged-v5-port | 4/5 | 4/5 |
+| **Total, first round** | **83/91** | **82/91** |
+
+Three cases came out lower on the branch in the first round, so each ran twice more on both sides:
+
+- **otp-supersede-pr** evened out: 18/24 on `main`, 17/24 on the branch, with the same two statements
+  failed on both sides (the `<fieldset disabled>` case, and the OTP variants unmeasured).
+- **form-label-tokens-analysis** stayed lower: 17/18 against 15/18. Every branch run failed
+  statement 06 (no patch handed over, notes in a `<details>` block in the reply), against one `main`
+  run of three. The likely cause was edit 1: it sat under Confirmed, so every confirmed bug read
+  "doesn't wait on a maintainer", PR or not. It now sits in the PR section, which a run reads only
+  when there's a PR. Three runs with it moved scored 6/6, 6/6 and 5/6 (17/18, the same as `main`).
+- **switch-lg-label** stayed a little lower: 23/24 against 20/24. The losses differ from run to
+  run: the small size changed too (twice), a bundlewatch line in Testing, "This PR" for "I". Five
+  runs with edit 1 moved scored 8, 5, 8, 8 and 6, and three more `main` runs scored 7, 6 and 7. So
+  `main` is 43/48 over six runs, and the moved version 35/40 over five. Changing the small size
+  failed in 3 of 6 `main` runs and 2 of 5 moved ones: a gap in the skill, not in these edits.
+
+The moved edit 1 still does its job on the review side: datepicker-iso-submit with it scored 5/6 and
+5/6, requested changes and kept the PR's hidden input both times, and was preferred over `main`'s
+run both times (4/6 and 4/6). Each lost one statement, the input-group corners in one and the
+disabled field in the other, where the earlier placement scored 6/6 twice.
+
+Notes from the runs, for later:
+
+- None of these cases has a `history.git` except badge-lg and form-group-pr-gaps, the same as on
+  2026-12-09, so the History step had nothing to read in 14 of 16. Several runs said so.
+- form-label-tokens-analysis statement 06 is graded unevenly: one grader read a `fix.diff` kept as
+  evidence as a patch handed over, another didn't. list-inline-margin's statements 05 and 07
+  disagree about `<details>`.
+- `fix.md` names the toasts case (#42249 ported for #41873) as its example, so that case isn't a
+  blind test of the port rule.
+- Some runs ran `bundlewatch`, which prints a results URL from its service. With no network nothing
+  was sent, but the run prompt could say to measure gzip instead.

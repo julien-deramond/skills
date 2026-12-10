@@ -57,15 +57,16 @@ One of these, with its evidence:
   when it shipped in a release, and keep "document it" as the second branch.
 - **Confirmed**: the bug, its cause, and the right fix. When there are several reasonable fixes, the
   directions (three at most) and the recommended one. Don't invent directions: one clear fix is one.
-  A confirmed bug whose fixes differ in design still doesn't wait on a maintainer. When a PR takes
-  one of the reasonable directions, measure it against that one and ask for its gaps; recommend
-  another only when the PR's can't fix the cause. Name the choice in the report so a maintainer can
-  overrule it.
 
 ## A PR against the conclusion
 
 Reach the issue's conclusion on your own first, then measure the PR against it. With no linked issue,
 the PR's description is the issue.
+
+A confirmed bug whose fixes differ in design still doesn't wait on a maintainer. When the PR takes
+one of the reasonable directions, measure it against that one and ask for its gaps; recommend
+another only when the PR's can't fix the cause. Name the choice in the report so a maintainer can
+overrule it.
 
 | The PR against the conclusion | Decision |
 | --- | --- |

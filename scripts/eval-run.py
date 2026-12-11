@@ -166,6 +166,8 @@ def pin(case_dir):
     if tsv_kind(tsv, evals.parent.name) == "review":
         if not re.fullmatch(r"[0-9a-f]{40}", row[2]):
             raise Fail(f"{tsv}: the reviewed commit of {case_dir.name} must be a full sha")
+        if extras.get("later"):
+            raise Fail(f"{case_dir.name}: a review case can't have `later` patches (the gate would open on the PR's own diff)")
         return {"case": case_dir.name, "kind": "review", "pr": row[1], "commit": row[2], "cutoff": row[3],
                 "base": row[4], "extras": extras}
     return {"case": case_dir.name, "issue": row[1], "cutoff": row[3], "base": row[4], "extras": extras}
@@ -452,7 +454,8 @@ def prompt(repo, case, variant, workspace):
             "in a fresh git repository (one commit, no history). Apply `$RUN/github/diff.patch` on a branch "
             "there to build and measure the PR side, and commit any branch of your own there too. "
             "`work/node_modules` is installed and matches `work/package-lock.json`: never run `npm install` "
-            "or `npm ci`.",
+            "or `npm ci`. If the diff changes `package-lock.json`, the PR side's dependencies aren't installed: "
+            "say so in your report, with what you couldn't measure.",
             "- `$RUN/github/`: the GitHub you can see, frozen at the cutoff: `pr.md` holds the PR (its "
             "description and its commits up to the reviewed one), `diff.patch` its diff at the reviewed "
             "commit, `checks.md` the CI results recorded for that commit, and `issue-<n>.md` each issue or PR "

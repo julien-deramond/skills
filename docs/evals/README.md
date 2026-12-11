@@ -43,7 +43,8 @@ and `gh` for the first build of a snapshot. Snapshots and `node_modules` are cac
      its merge base.
 
    A `snapshots.tsv` without a header holds review cases under `bootstrap-review`, fix cases
-   anywhere else. The run folder, `$WS/runs/<case>/<variant>/`, gets:
+   anywhere else. A review case can't have `later` patches. A review snapshot seeded by hand before
+   eval-run.py knew review cases has an older pin, so its next setup rebuilds it, with `gh`. The run folder, `$WS/runs/<case>/<variant>/`, gets:
 
    - `skills/`: the frozen skills;
    - `github/`: for a fix case, the issue and the threads it references, as they were at the cutoff.

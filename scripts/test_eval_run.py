@@ -302,6 +302,12 @@ class Harness(unittest.TestCase):
         tsv = self.repo / "skills" / "bootstrap-review" / "evals" / "snapshots.tsv"
         tsv.write_text("\n".join(tsv.read_text().splitlines()[1:]) + "\n")
         self.assertEqual(er.pin(er.find_case(self.repo, "review-case"))["kind"], "review")
+        # A review case can't have later patches.
+        extras = self.repo / "skills" / "bootstrap-review" / "evals" / "extras.toml"
+        extras.write_text(f'[review-case]\nlater = {{ "x.patch" = "{self.pr_head}" }}\n')
+        with self.assertRaises(er.Fail):
+            er.pin(er.find_case(self.repo, "review-case"))
+        extras.unlink()
         # A short sha for the reviewed commit is refused.
         tsv.write_text(tsv.read_text().replace(self.pr_head, self.pr_head[:12]))
         with self.assertRaises(er.Fail):

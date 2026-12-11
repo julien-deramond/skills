@@ -85,7 +85,11 @@ the content.
    JavaScript, count the component's own events (`<event>.bs.<component>`, not only DOM events) on both
    sides, for an action that changes something and one that changes nothing. Check the impact on
    every component the change touches, in all its states, sizes, variants, docs usages and odd
-   cases, and run the checks the change touches. For a visual change, look at the rendering (the
+   cases, and run the checks the change touches. Docs usages are the pages and examples that use
+   what the change touches, not the docs files the PR changes: grep `site/src/` (`site/content/` and
+   `site/layouts/` on v5) for each class, variable and token the diff changes, list the pages and
+   examples that use them in the report, and look at or measure the ones the change can move, on a
+   build of both sides. For a visual change, look at the rendering (the
    deploy preview, or your own build) next to the base.
 7. **Try to disprove each finding** before you keep it. Drop what doesn't survive. Mark what you
    couldn't verify as such. A claim about which rule wins (specificity, layer, source order) is

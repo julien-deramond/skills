@@ -3,7 +3,7 @@ name: bootstrap-review
 description: Review a twbs/bootstrap pull request or branch the way a core maintainer does, with evidence for every finding, and end with a decision (approve, request changes, supersede, comment or close) measured against the conclusion its issue calls for, and the review text to post. Use it whenever asked to review a Bootstrap PR (a twbs/bootstrap number or URL, "review #43150"), to check a branch or a diff in a Bootstrap checkout before it's opened, to decide whether a contributor's PR should be merged, changed or closed, or to draft a review comment for one. Covers v6 (`main`), v5 (`v5-dev`) and the frozen docs (`gh-pages`).
 metadata:
   author: Julien Déramond
-  version: "2026.12.10"
+  version: "2026.12.11"
   status: draft
   category: review
 ---

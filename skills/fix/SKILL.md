@@ -1,9 +1,9 @@
 ---
 name: fix
-description: Turn an issue in a front-end library or site into the best pull request a maintainer can open - the cause found from the code and its history, the right fix checked against every use case (performance, accessibility, consistency, regressions, migration, CSS/Sass/JavaScript practice, XSS, the right DOM), compared with the other open PRs, and a PR description written for people and agents. Use it whenever asked to fix an issue or prepare a PR from one, in any project. A project skill (bootstrap-fix for twbs/bootstrap) adds that project's specifics on top; load this one with it.
+description: Turn an issue in a front-end library or site into the best pull request a maintainer can open - the cause found from the code and its history, the right fix checked against every use case (performance, accessibility, consistency, regressions, customized builds, migration, CSS/Sass/JavaScript practice, XSS, the right DOM), compared with the other open PRs, and a PR description written for people and agents. Use it whenever asked to fix an issue or prepare a PR from one, in any project. A project skill (bootstrap-fix for twbs/bootstrap) adds that project's specifics on top; load this one with it.
 metadata:
   author: Julien Déramond
-  version: "2026.12.10"
+  version: "2026.12.11"
   status: draft
   category: fix
 ---

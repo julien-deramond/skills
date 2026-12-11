@@ -32,6 +32,21 @@ and variant, every place the same pattern lives, every page that shows it, right
 a narrow width, 200% zoom, nested in other components. Fix the topic globally, not the one place the
 issue names.
 
+## Customization
+
+When the change touches anything a project customizes (a token, a variable, a map, a custom property,
+a default), the default rendering is only one case. Measure the change on customized builds too, base
+against fix, and say what each path gives:
+
+- the variable or map overridden at build time, and code that reads the value;
+- the custom property overridden at run time, alone and with its siblings: a value that used to be
+  fixed and now derives from another one can break a site that overrode only the others;
+- the scale or palette the value comes from, overridden;
+- a site that opts out (one color mode only, no dark mode) and a section scoped to another setting.
+
+A regression for a site that customizes is still a regression: fix it in the change, or give it its
+migration line.
+
 ## Accessibility
 
 - The change itself: keyboard, focus visibility and order, screen reader names, roles and states,

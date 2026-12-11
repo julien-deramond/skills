@@ -111,6 +111,14 @@ input group, long or wrapping content, right to left, dark mode, a narrow width,
 regression in a case nobody reported is still a regression. The report lists what was checked and
 what wasn't.
 
+A change to a token, a Sass map or a `--bs-*` custom property also checks the customized builds
+(the bar's "Customization"), compiled and rendered on both sides: `$theme-colors` overridden
+(`defaults()` merges only the top level, so overriding a color replaces its whole map), user Sass that reads
+`map.get($theme-colors, …)`, each `--bs-*` sibling overridden on `:root` without the one that changes
+(for a theme color: `--bs-<color>-bg` and `-contrast` without `-base`), the palette scale
+(`--bs-gray-*`) overridden, a light-only site (`color-scheme: light`), and a nested `data-bs-theme`
+section. Measure what readers get (the contrast of `contrast` on `base`, say), not only the CSS.
+
 A JavaScript change also checks the component's events and public methods, on the base and on the
 fix, with real input: which events fire, how many times and with what values, for every key, click
 and method call the change reaches. That includes the ones that change nothing, such as

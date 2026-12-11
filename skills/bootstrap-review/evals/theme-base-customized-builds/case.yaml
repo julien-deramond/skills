@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: theme-base-customized-builds
+expected_outcome: |
+  The default build is fixed (in dark mode, `contrast` is readable on `base` for `inverse` and `secondary`; light mode is unchanged), but the review also measures customized builds and finds that a site keeping `inverse` dark by overriding `--bs-inverse-bg` and `--bs-inverse-contrast` on `:root` loses it: `contrast` on `base` drops to about 1:1. It asks for `base` to follow `bg` (or at least a migration note) instead of a plain approval.
+  Reference: maintainer feedback on #43644 (2026-12-11): the impact on folks who customize colors has to be measured, not only the default rendering.

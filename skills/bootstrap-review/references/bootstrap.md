@@ -25,6 +25,11 @@ with this one, they win.
   of listing colors.
 - A new variable must be used, so overriding it does something, and documented where its siblings
   are (the `scss-docs-start` and `scss-docs-end` markers feed the docs).
+- A change to a token, a map or a `--bs-*` custom property is checked on customized builds too, not
+  only the default: `$theme-colors` overridden (a color override replaces its whole map), Sass that
+  reads the map, each sibling custom property overridden on `:root` without the one that changes, the
+  palette scale overridden, a light-only site and a nested `data-bs-theme`. A value that used to be
+  fixed and now derives from another one breaks sites that overrode only the others.
 - `@include` the project's mixins (`border-radius()`, `transition()`, the media query mixins) rather
   than raw properties or raw `@media`.
 - An invalid option fails the build with `@error`; `@warn` scrolls past.

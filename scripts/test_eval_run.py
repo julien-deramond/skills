@@ -29,6 +29,10 @@ def sh(cwd, *cmd):
     return subprocess.run(cmd, cwd=cwd, env=ENV, check=True, capture_output=True, text=True).stdout.strip()
 
 
+def sh_bytes(cwd, *cmd):
+    return subprocess.run(cmd, cwd=cwd, env=ENV, check=True, capture_output=True).stdout
+
+
 def write(path, text):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text)
@@ -83,6 +87,15 @@ class Harness(unittest.TestCase):
         write(case / "prompt.md", "---\nallowed_tools: [Read, Skill, Bash]\n---\n\nFix #100.\n")
         write(case / "case.yaml", 'schema_version: "1.1"\nname: gap-case\nexpected_outcome: |\n  A fix.\n')
         write(case / "graders" / "01-fix.md", "---\ntype: llm\n---\nIt fixes it.\n")
+        # A review case: the PR branch, reviewed at its head, with the base commit as merge base.
+        revals = self.repo / "skills" / "bootstrap-review" / "evals"
+        write(self.repo / "skills" / "bootstrap-review" / "SKILL.md", "---\nname: bootstrap-review\n---\nReview.\n")
+        write(revals / "snapshots.tsv", "# case\tpr\treviewed commit\tcutoff (UTC)\tmerge base\n"
+              f"review-case\t102\t{self.pr_head}\t2026-12-09T19:15:00Z\t{self.base}\n")
+        rcase = revals / "review-case"
+        write(rcase / "prompt.md", "---\nallowed_tools: [Read, Bash]\n---\n\nReview #102.\n")
+        write(rcase / "case.yaml", 'schema_version: "1.1"\nname: review-case\nexpected_outcome: |\n  Approve.\n')
+        write(rcase / "graders" / "01-decision.md", "---\ntype: llm\n---\nIt approves.\n")
         sh(self.t, "git", "init", "-q", "-b", "main", str(self.repo))
         sh(self.repo, "git", "add", "-A")
         sh(self.repo, "git", "commit", "-q", "-m", "previous")
@@ -107,8 +120,21 @@ class Harness(unittest.TestCase):
         self._real_github = er.write_github
         er.write_github = fake_github
 
+        self.pr_calls = []
+
+        def fake_pr(p, clone, dest, threads):
+            self.pr_calls.append(p["pr"])
+            github = dest / "github"
+            github.mkdir(parents=True, exist_ok=True)
+            (github / "pr.md").write_text(f"# #{p['pr']}\n\nReviewed commit {p['commit']}.\n")
+            (github / "diff.patch").write_bytes(sh_bytes(clone, "git", "diff", p["base"], p["commit"]))
+            (github / "checks.md").write_text("# CI\n\n- build: success\n")
+        self._real_pr = er.write_pr
+        er.write_pr = fake_pr
+
     def tearDown(self):
         er.write_github = self._real_github
+        er.write_pr = self._real_pr
         self.tmp.cleanup()
 
     def cli(self, *args):
@@ -261,6 +287,86 @@ class Harness(unittest.TestCase):
         (blind / "grades.md").write_text("## gap-case\n\n| Statement | A | B |\n\nTotal: A 1/4, B 3/4.\n")
         code, out, _ = self.cli("unblind", str(self.ws))
         self.assertIn(f"| gap-case | {mapping['A']} 1/4 | {mapping['B']} 3/4 |", out)
+
+    def setup_review(self, variant):
+        return self.cli("setup", "review-case", variant, str(self.ws), "--node-modules-from", str(self.nm))
+
+    def test_pin_kinds(self):
+        fix = er.pin(er.find_case(self.repo, "gap-case"))
+        self.assertNotIn("kind", fix)
+        self.assertEqual(er.kind(fix), "fix")
+        review = er.pin(er.find_case(self.repo, "review-case"))
+        self.assertEqual((review["kind"], review["pr"], review["commit"], review["base"]),
+                         ("review", "102", self.pr_head, self.base))
+        # Without a header, the skill decides.
+        tsv = self.repo / "skills" / "bootstrap-review" / "evals" / "snapshots.tsv"
+        tsv.write_text("\n".join(tsv.read_text().splitlines()[1:]) + "\n")
+        self.assertEqual(er.pin(er.find_case(self.repo, "review-case"))["kind"], "review")
+        # A short sha for the reviewed commit is refused.
+        tsv.write_text(tsv.read_text().replace(self.pr_head, self.pr_head[:12]))
+        with self.assertRaises(er.Fail):
+            er.pin(er.find_case(self.repo, "review-case"))
+
+    def test_setup_review_case(self):
+        self.freeze_both()
+        code, out, err = self.setup_review("current")
+        self.assertEqual(code, 0, err)
+        self.assertIn("snapshot built", out)
+        self.assertEqual(self.pr_calls, ["102"])
+        self.assertEqual(self.github_calls, [])
+        rd = self.ws / "runs" / "review-case" / "current"
+        for name in ("pr.md", "diff.patch", "checks.md"):
+            self.assertTrue((rd / "github" / name).exists(), name)
+        self.assertEqual((rd / "work" / "scss" / "_forms.scss").read_text(), ".label { color: red; }\n")
+        sh(rd / "work", "git", "checkout", "-q", "-b", "pr")
+        sh(rd / "work", "git", "apply", str(rd / "github" / "diff.patch"))
+        self.assertEqual((rd / "work" / "scss" / "_forms.scss").read_text(), ".label { color: blue; }\n")
+        self.assertEqual(json.loads((rd / "RUN.json").read_text())["snapshot"]["kind"], "review")
+        self.assertFalse((rd / "get-later").exists())
+        self.assertEqual(self.setup_review("previous")[0], 0)
+        self.assertEqual(self.pr_calls, ["102"])
+
+    def test_review_snapshot_needs_the_reviewed_commit(self):
+        self.freeze_both()
+        tsv = self.repo / "skills" / "bootstrap-review" / "evals" / "snapshots.tsv"
+        tsv.write_text(tsv.read_text().replace(self.pr_head, "f" * 40))
+        code, _, err = self.setup_review("current")
+        self.assertEqual(code, 1)
+        self.assertIn("reviewed commit", err)
+
+    def test_prompt_review_case(self):
+        self.freeze_both()
+        self.setup_review("current")
+        code, out, _ = self.cli("prompt", "review-case", "current", str(self.ws))
+        self.assertEqual(code, 0)
+        self.assertIn("Review #102.", out)
+        self.assertIn("`$RUN/skills/bootstrap-review/SKILL.md`", out)
+        for text in ("PR's merge base", "`$RUN/github/diff.patch`", "`pr.md` holds the PR", "`checks.md`",
+                     "`review.md`: the review you would post", "`report.md`", "No network"):
+            self.assertIn(text, out)
+        self.assertNotIn("before the fix", out)
+        self.assertNotIn("—", out)
+        self.setup_run("current")
+        code, out, _ = self.cli("prompt", "gap-case", "current", str(self.ws))
+        self.assertIn("before the fix", out)
+        self.assertNotIn("review.md", out)
+
+    def test_blind_review_case(self):
+        self.freeze_both()
+        for v in ("current", "previous"):
+            self.setup_review(v)
+            rd = self.ws / "runs" / "review-case" / v
+            (rd / "out" / "report.md").write_text(f"Report from {rd}.\n")
+            (rd / "out" / "review.md").write_text("Approve.\n")
+        code, out, _ = self.cli("blind", str(self.ws), "review-case")
+        self.assertEqual(code, 0)
+        blind = self.ws / "blind"
+        self.assertTrue((blind / "graders" / "review-case" / "01-decision.md").exists())
+        for letter in "AB":
+            self.assertTrue((blind / "review-case" / letter / "review.md").exists())
+            self.assertNotIn(str(self.ws), (blind / "review-case" / letter / "report.md").read_text())
+        mapping = json.loads((self.ws / "mapping.json").read_text())["review-case"]
+        self.assertIn(f"| review-case | {mapping['A']} | {mapping['B']} |", self.cli("unblind", str(self.ws))[1])
 
     def test_blind_needs_two_runs(self):
         self.freeze_both()

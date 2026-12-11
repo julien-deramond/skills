@@ -14,7 +14,7 @@ and `gh` for the first build of a snapshot. Snapshots and `node_modules` are cac
 `~/.cache/eval-run` (or `EVAL_RUN_CACHE`), so later rounds reuse them.
 
 1. Pick a workspace outside the repository's tracked files, such as
-   `skills/bootstrap-fix-workspace/<round>`.
+   `skills/bootstrap-fix-workspace/<round>` or `skills/bootstrap-review-workspace/<round>`.
 
 2. Freeze each version of the skills you compare. This exports `skills/` at a git ref, without
    `evals/`, so a run can't read its graders:
@@ -33,13 +33,25 @@ and `gh` for the first build of a snapshot. Snapshots and `node_modules` are cac
    ```
 
    The first setup of a case builds its snapshot from `snapshots.tsv` and `extras.toml` in the
-   skill's `evals/`. Later setups reuse it while the pin is the same. The run folder,
-   `$WS/runs/<case>/<variant>/`, gets:
+   skill's `evals/`. Later setups reuse it while the pin is the same. The header of `snapshots.tsv`
+   says which kind of case it holds:
+
+   - a fix case (`case`, `issue`, `fix PR`, `cutoff`, `base commit`, as in `bootstrap-fix`) is frozen
+     at the issue, with `scripts/bootstrap-issue-snapshot.py`, on the commit before the fix;
+   - a review case (`case`, `pr`, `reviewed commit`, `cutoff`, `merge base`, as in
+     `bootstrap-review`) is frozen at the pull request, with `scripts/bootstrap-pr-snapshot.py`, on
+     its merge base.
+
+   A `snapshots.tsv` without a header holds review cases under `bootstrap-review`, fix cases
+   anywhere else. The run folder, `$WS/runs/<case>/<variant>/`, gets:
 
    - `skills/`: the frozen skills;
-   - `github/`: the issue and the threads it references, as they were at the cutoff;
-   - `work/`: the base tree, committed once in a new git repository, with `node_modules` cloned from
-     the cache and checked against `package-lock.json`;
+   - `github/`: for a fix case, the issue and the threads it references, as they were at the cutoff.
+     For a review case, `pr.md` (the PR's description and commits as of the cutoff), `diff.patch`
+     (its diff at the reviewed commit), `checks.md` (its CI results) and the issues its description
+     references;
+   - `work/`: the base tree (for a review case, the merge base), committed once in a new git
+     repository, with `node_modules` cloned from the cache and checked against `package-lock.json`;
    - `evidence/`, `out/` and `tmp/`;
    - `history.git`, when `extras.toml` asks for it;
    - `get-later`, when the case has an open PR to compare. It copies that PR's patch into `later/` only
@@ -57,11 +69,14 @@ and `gh` for the first build of a snapshot. Snapshots and `node_modules` are cac
    python3 -I scripts/eval-run.py prompt form-group-screen-reader previous "$WS"
    ```
 
-   The prompt holds the case's task, the frozen skills' paths and the isolation rules: builds stay in
-   the run folder, servers bind to 127.0.0.1 on port 0, a run stops only its own PIDs, the Astro cache
-   is cleared before a docs build, there's no network, browsers are headless Playwright with outside
-   requests blocked, and the Skill tool isn't used. These rules are instructions, not a sandbox, so
-   read the runs' notes for any breach.
+   The prompt holds the case's task, the frozen skills' paths, what the run has and what to hand
+   back, and the isolation rules. For a review case it says that `work/` is the PR's merge base, to
+   apply `github/diff.patch` on a branch there to build the PR side, and to write the report as
+   `out/report.md` and the review it would post as `out/review.md`. The isolation rules are the same
+   for both kinds: builds stay in the run folder, servers bind to 127.0.0.1 on port 0, a run stops
+   only its own PIDs, the Astro cache is cleared before a docs build, there's no network, browsers
+   are headless Playwright with outside requests blocked, and the Skill tool isn't used. These rules
+   are instructions, not a sandbox, so read the runs' notes for any breach.
 
 5. When both runs of a case are done, blind them:
 

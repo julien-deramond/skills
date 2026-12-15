@@ -32,6 +32,14 @@ and variant, every place the same pattern lives, every page that shows it, right
 a narrow width, 200% zoom, nested in other components. Fix the topic globally, not the one place the
 issue names.
 
+When the project's docs promise a contract (logical properties throughout, every component
+keyboard-operable), that contract sets the scope: everything in the component that breaks it is the same
+bug, even when the issue names one place or calls the rest a design question.
+When the issue or the thread calls a choice a design question, look it up before you decide: the
+platform guidelines (Apple's, Material's) and how established design systems ship it, in their docs
+and, when the docs don't say, their source. Cite what you found in the description, and say what
+points the other way.
+
 ## Customization
 
 When the change touches anything a project customizes (a token, a variable, a map, a custom property,

@@ -118,6 +118,8 @@ A change to a token, a Sass map or a `--bs-*` custom property also checks the cu
 (for a theme color: `--bs-<color>-bg` and `-contrast` without `-base`), the palette scale
 (`--bs-gray-*`) overridden, a light-only site (`color-scheme: light`), and a nested `data-bs-theme`
 section. Measure what readers get (the contrast of `contrast` on `base`, say), not only the CSS.
+A run-time override of a component token goes on the element that declares it: `tokens()` sets
+`--bs-avatar-*` on `.avatar` itself, so the same property set on a parent wrapper changes nothing.
 
 A JavaScript change also checks the component's events and public methods, on the base and on the
 fix, with real input: which events fire, how many times and with what values, for every key, click
@@ -141,6 +143,12 @@ When the change replaces one DOM API with another, state what differs between th
 
 ## Right to left and forced colors
 
+- **No RTL build on v6.** v6 dropped RTLCSS: its RTL page promises logical properties throughout, so
+  a physical `left`, `right`, `margin-left` or `padding-right` in v6 component CSS is a bug, unless it's
+  symmetric (`left` and `right` set to the same value) or set per placement (the popover and tooltip
+  arrows). That contract sets the scope: fix every physical property of the component, not only the
+  one the issue names (the avatar stack's margins and its status dot's `right` go together), and
+  search `scss/` for the same leftover in other components before you call it done.
 - **Scrollbar gutter.** With `scrollbar-gutter: stable` on the root, the reserved strip sits on the
   inline-end side in left-to-right and on the inline-start side (the left edge) in right to left.
   Measure the gap on the side where it really is in each direction, not the one the task or the issue

@@ -171,6 +171,21 @@ table when the change is a few pixels. Check the states the change can reach (ho
 validation, dark mode, right to left, a narrow width) and the pages around it, since a global rule
 shows its regressions elsewhere.
 
+**A class people use in their own layouts** (a width, an alignment, a display, a default spacing on
+a content wrapper or a component) reaches pages we don't host, and the docs are one use among many.
+Build one test page with the layouts it goes into: a full-width `.container-fluid`, a `.container`
+past the breakpoint where it's wider than the change's threshold, a grid column, a card body, a direct
+child of a flex or grid container (a `.card` without `.card-body`, a `.d-flex.flex-column` page, a CSS
+grid cell), and a narrow parent where nothing should change. Render it on the base and on each
+direction at two widths, give a table of the measured width and offsets, and put the pairs that show
+the bug and the pair that shows the cost in the description. Then measure every docs page that uses
+the class, both sides: the docs can have the bug too.
+
+**The docs serve the tracked `dist/`**, not the branch's Sass ("Checks"). A docs comparison built
+without `npm run dist` on each side compares the base with itself. Before you trust one, read the
+matched rules of one changed element (DevTools Protocol `CSS.getMatchedStylesForNode`) and check the
+fix's CSS is the one applied.
+
 Drive the browser with Playwright (`chromium.launch()`). When you have to run its Chromium binary
 yourself, pass `--headless=new --use-mock-keychain --password-store=basic` and a throwaway
 `--user-data-dir`. Without them, macOS asks the person at the machine for keychain access. For a

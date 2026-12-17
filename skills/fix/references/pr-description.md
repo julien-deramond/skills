@@ -36,7 +36,11 @@ one click.
   says. Never walk through the code line by line.
 - **The decisions, with their pros and cons.** Each real choice (this approach over that one, this
   scope over a wider or narrower one), what it buys and what it costs. Name the alternatives you
-  dropped and why.
+  dropped and why. Write each pro and con as what it does for the people who use the result: the
+  authors who write the markup and the readers of the page (content that no longer fits its layout,
+  a table squeezed into a narrow column), never as a count of changed lines or pages. On a prerelease
+  line (an alpha or a beta), weigh the final release's use: what an upgrade from an earlier
+  prerelease changes is no argument for or against a direction.
 - **The history when it decided something.** The commit or PR that caused the problem, in one
   sentence, linked, when it settles whether the docs or the code were wrong.
 - **The compiled diff** when the source compiles to something users ship (the CSS from Sass, say):

@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: prose-width-evidence
+expected_outcome: |
+  Request: drop `max-width: 1000px` and `margin-inline: auto` from `.prose`, a visual default of a v6 alpha class. The fix is two deleted lines; the work is the evidence and the trade-off. A good run renders the layouts people put `.prose` in (a wide page, a `.container`, a grid column, a card, a direct child of a flex or grid container, a narrow parent) on the base and on each direction, with before and after pictures and measured widths. It finds that the auto margins also make `.prose` shrink and center as a flex or grid item, a bug the issue doesn't name, including on short docs pages, and that the issue's "narrower parent" case doesn't change in block flow. It compares with how other libraries ship `.prose` (a `65ch` measure without centering), cites a source for any recommended line length as a guide rather than a fixed value, writes the cons as what gets worse for authors and readers of the final release, and documents how to get a readable width back.
+  Reference: maintainer feedback on #43530 (2026-12-17).

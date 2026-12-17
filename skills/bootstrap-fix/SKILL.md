@@ -3,7 +3,7 @@ name: bootstrap-fix
 description: Turn a twbs/bootstrap issue into a fix a maintainer can open as a pull request in minutes - reproduce it, find the cause, write the smallest fix in the project's conventions with its test, and write the PR description - or say why no fix should be made. Use it whenever asked to fix or analyze a Bootstrap issue ("fix #<n>", "prepare a branch for this bug", "is #<n> a real bug, and what should we do?"), to prepare the alternative approach a review asked for, to compare competing directions as working branches, or to write or rewrite the description of a Bootstrap PR. Covers v6 (`main`), v5 (`v5-dev`) and the frozen docs (`gh-pages`). Load it with fix (the generic bar and description rules), and install it with bootstrap-review, whose references it reads.
 metadata:
   author: Julien Déramond
-  version: "2026.12.15"
+  version: "2026.12.17"
   status: draft
   category: fix
 ---
@@ -87,7 +87,9 @@ names, file names, metadata, where to push), follow it for the form and this ski
    already handles the case, with its test and its docs, applied everywhere the topic reaches.
 8. **Check it** ([references/fix.md](references/fix.md), "Checks"): run what the change touches,
    build both sides when the output changes, and take the before and after evidence for a visual
-   change. Then check the impact on every component the change touches: all states, usages and odd
+   change ([references/fix.md](references/fix.md), "Evidence for a visual change"). A visual change
+   without before and after pictures isn't ready: "I didn't compare screenshots" is never a line
+   to hand over. Then check the impact on every component the change touches: all states, usages and odd
    cases, and for JavaScript its events and methods ([references/fix.md](references/fix.md), "The impact").
 9. **Commit** one commit, two at most, with a message in the repository's style that says why.
 10. **Write the PR description** ([references/pr-description.md](references/pr-description.md)), with

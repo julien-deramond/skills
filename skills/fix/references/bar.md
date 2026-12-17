@@ -35,9 +35,10 @@ issue names.
 When the project's docs promise a contract (logical properties throughout, every component
 keyboard-operable), that contract sets the scope: everything in the component that breaks it is the same
 bug, even when the issue names one place or calls the rest a design question.
-When the issue or the thread calls a choice a design question, look it up before you decide: the
-platform guidelines (Apple's, Material's) and how established design systems ship it, in their docs
-and, when the docs don't say, their source. Cite what you found in the description, and say what
+When the issue or the thread calls a choice a design question, or the change sets, changes or
+removes a default that is one (a width, a spacing, a centering), look it up before you decide: the
+platform guidelines (Apple's, Material's) and how established design systems and libraries ship the
+same thing, in their docs and, when the docs don't say, their source. Cite what you found in the description, and say what
 points the other way.
 
 ## Customization
@@ -80,6 +81,10 @@ migration line.
 - **The advice too.** When docs recommend a pattern, check that pattern: contrast of the colours it
   suggests, color as the only cue, focus styles. Report a problem the advice exposes even when it was
   already there.
+- **A recommended value is a guide, with its source.** When docs or a description recommend a number
+  (a line length, a target size, a contrast ratio), cite where it comes from (a WCAG success
+  criterion and its level, a platform guideline) and say what makes it vary (the font, the language,
+  the content). Present it as a recommendation, never as the one right value.
 
 ## Performance
 

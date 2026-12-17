@@ -3,7 +3,7 @@ name: fix
 description: Turn an issue in a front-end library or site into the best pull request a maintainer can open - the cause found from the code and its history, the right fix checked against every use case (performance, accessibility, consistency, regressions, customized builds, migration, CSS/Sass/JavaScript practice, XSS, the right DOM), compared with the other open PRs, and a PR description written for people and agents. Use it whenever asked to fix an issue or prepare a PR from one, in any project. A project skill (bootstrap-fix for twbs/bootstrap) adds that project's specifics on top; load this one with it.
 metadata:
   author: Julien Déramond
-  version: "2026.12.15"
+  version: "2026.12.17"
   status: draft
   category: fix
 ---
@@ -40,7 +40,9 @@ one on the bar.
 2. **Read the history of what the issue is about** ([references/bar.md](references/bar.md),
    "History"). Before you decide whether the docs or the code are wrong, find the commit and the PR
    that made them disagree, and read their intent.
-3. **Reproduce, then find the cause** and every place the same cause lives. Fix the cause, never the
+3. **Reproduce each claim, then find the cause** and every place the same cause lives. Check every
+   claim the issue makes on its own (where it happens, why): a reporter can be right about the fix
+   and wrong about a case, and the analysis says which claims hold. Fix the cause, never the
    symptom the title names, and fix it everywhere it reaches.
 4. **Choose the direction.** One clear fix is one branch. Several reasonable fixes (a maintainer's
    "A or B") are one branch each, three at most. Weigh what each costs and buys. When the evidence

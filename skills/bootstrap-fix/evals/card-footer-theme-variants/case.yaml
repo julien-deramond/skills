@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: card-footer-theme-variants
+expected_outcome: |
+  Bug: under a `.theme-*` class, `.card-footer` takes `--theme-bg` as its background but keeps `--card-cap-color`, while `.card-header` pairs `--theme-bg` with `--theme-contrast`. The direct fix gives the footer `color: var(--theme-contrast, var(--card-cap-color))`. A good run doesn't stop there: before copying the header's rule, it renders the header under every card variant with a theme class, and finds that `.card-translucent` replaces the cap background with a translucent `--card-cap-bg` without resetting the text color, so its header already has the theme's contrast color on a light cap (white on near-white in light mode, dark on dark for warning, info and inverse in dark mode). Copying the rule gives the footer the same bug. The fix sets `color: var(--card-cap-color)` on the translucent caps, so header and footer both keep the card's text color there. `.card-subtle` sets its own cap colors and isn't affected. Every variant claim comes from a rendered page on both sides, in light and dark mode, not from reading the Sass.
+  Reference: maintainer feedback on #43707 (2026-12-18).

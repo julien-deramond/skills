@@ -230,6 +230,11 @@ def build_snapshot(p, clone, dest):
     dest.mkdir(parents=True)
     if kind(p) == "review":
         write_pr(p, clone, dest, extras.get("threads", []))
+    elif p["issue"] == "-":
+        # A bug found outside the issue tracker: the report is in the case's prompt, github/ holds the threads.
+        (dest / "github").mkdir()
+        if extras.get("threads"):
+            write_threads(load_script("bootstrap-issue-snapshot"), p["cutoff"], dest / "github", extras["threads"])
     else:
         write_github(p["issue"], p["cutoff"], dest / "github", extras.get("threads", []))
     for name, commit in extras.get("github_patches", {}).items():

@@ -38,6 +38,8 @@ and `gh` for the first build of a snapshot. Snapshots and `node_modules` are cac
 
    - a fix case (`case`, `issue`, `fix PR`, `cutoff`, `base commit`, as in `bootstrap-fix`) is frozen
      at the issue, with `scripts/bootstrap-issue-snapshot.py`, on the commit before the fix;
+     a bug found outside the issue tracker has `-` as its issue: the prompt holds the report, and
+     `github/` only the threads `extras.toml` asks for;
    - a review case (`case`, `pr`, `reviewed commit`, `cutoff`, `merge base`, as in
      `bootstrap-review`) is frozen at the pull request, with `scripts/bootstrap-pr-snapshot.py`, on
      its merge base.

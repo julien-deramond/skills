@@ -191,6 +191,22 @@ class Harness(unittest.TestCase):
         self.assertEqual(self.github_calls, ["100"])
         self.assertEqual(self.setup_run("current")[0], 1)
 
+    def test_setup_fix_case_without_an_issue(self):
+        evals = self.repo / "skills" / "bootstrap-fix" / "evals"
+        with open(evals / "snapshots.tsv", "a") as f:
+            f.write(f"report-case\t-\t101\t2026-12-09T19:15:00Z\t{self.base}\t(open PR)\n")
+        case = evals / "report-case"
+        write(case / "prompt.md", "---\nallowed_tools: [Read, Bash]\n---\n\nThe label is red. Fix it.\n")
+        write(case / "case.yaml", 'schema_version: "1.1"\nname: report-case\nexpected_outcome: |\n  A fix.\n')
+        write(case / "graders" / "01-fix.md", "---\ntype: llm\n---\nIt fixes it.\n")
+        self.freeze_both()
+        code, out, err = self.cli("setup", "report-case", "current", str(self.ws), "--node-modules-from", str(self.nm))
+        self.assertEqual(code, 0, err)
+        rd = self.ws / "runs" / "report-case" / "current"
+        self.assertEqual(list((rd / "github").iterdir()), [])
+        self.assertEqual((rd / "work" / "scss" / "_forms.scss").read_text(), ".label { color: red; }\n")
+        self.assertEqual(self.github_calls, [])
+
     def test_setup_needs_a_frozen_variant(self):
         code, _, err = self.setup_run("current")
         self.assertEqual(code, 1)

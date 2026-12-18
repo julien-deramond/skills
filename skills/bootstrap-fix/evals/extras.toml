@@ -22,3 +22,6 @@ github_patches = { "merged-42249.patch" = "fa7d8f56077a9f48e2f44fef0554a0d85919c
 
 [radius-scale-feature-relevance]
 history = true
+
+[card-footer-theme-variants]
+history = true

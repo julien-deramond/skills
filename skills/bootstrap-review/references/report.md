@@ -74,7 +74,7 @@ in a closed block:
 
 ```markdown
 <details>
-<summary><b>Review notes</b>: what was checked, and how to check it again</summary>
+<summary>The long version</summary>
 
 …
 

@@ -57,8 +57,8 @@ issue keeps the same evidence in public: a short message, then a closed block.
 - **The message**: thank the reporter, say what was confirmed or decided in the first sentence, and
   point to the PR that fixes it (or say one is coming, or why there won't be one). As long as what
   the reporter needs, and no longer.
-- **The notes**, in `<details>` with a summary such as `<b>Notes</b>: the reproduction, the cause,
-  and how to check it again`: the reproduction (the page, the Sass or the steps, as code), the cause
+- **The notes**, in `<details>` titled `<summary>The long version</summary>`, with no list of what's
+  inside: the reproduction (the page, the Sass or the steps, as code), the cause
   with the lines linked, the measured values or screenshots before and after, what the fix changes
   and its limits, the same pattern found elsewhere, and what wasn't checked.
 
